@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sales Engenharia</title>
-<meta name="description" content="Infraestrutura e edificações: projetos e gerenciamento para todo o Brasil e execução de obras de infraestrutura no Sul. Terraplenagem, contenções, drenagem, pavimentação, arquitetura, estrutura, instalações, 3D e design de interiores.">
+<title>Sales Engenharia | Infraestrutura e edificações</title>
+<meta name="description" content="Infraestrutura e edificações: projetos e gerenciamento para todo o Brasil e execução de obras de infraestrutura no Sul. Terraplenagem, contenções, drenagem, pavimentação, loteamentos, arquitetura, estrutura, instalações, 3D e design de interiores.">
 <meta name="theme-color" content="#232F5F">
 <link rel="canonical" href="https://salesengenharia.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,47 +13,53 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Sales Engenharia | Infraestrutura e edificações">
-<meta property="og:description" content="Projetos e gerenciamento para todo o Brasil: terraplenagem, contenções, drenagem, pavimentação, arquitetura, estrutura, instalações, 3D e design de interiores.">
+<meta property="og:description" content="Projetos e gerenciamento para todo o Brasil e execução de obras de infraestrutura no Sul.">
 <meta property="og:url" content="https://salesengenharia.com/">
 <meta property="og:image" content="https://salesengenharia.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/":"./addons/"}}</script>
-<link rel="modulepreload" href="cena-real.js?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Sales Engenharia","url":"https://salesengenharia.com/","logo":"https://salesengenharia.com/icone.svg","image":"https://salesengenharia.com/og.jpg","telephone":"+55 47 99252-4497","email":"contato@salesengenharia.com","address":{"@type":"PostalAddress","addressRegion":"SC","addressCountry":"BR"},"areaServed":[{"@type":"Country","name":"Brasil"}],"description":"Infraestrutura e edificações: projetos e gerenciamento para todo o Brasil, execução de obras de infraestrutura no Sul e design de interiores.","knowsAbout":["Terraplenagem","Contenções","Drenagem pluvial","Pavimentação","Geotecnia","Loteamentos","Projeto arquitetônico","Projeto estrutural","Projeto elétrico","Projeto hidrossanitário","Modelagem 3D e renderização","Design de interiores","Gerenciamento de obras"]}
 </script>
 <style>
 /*
-VOICE: técnico, direto, confiável; fala com quem contrata engenharia, sem jargão de marketing.
-IDEA: a maquete de engenharia: um terreno real que vira obra, etapa por etapa, como um vídeo que o visitante controla.
-PICTURE: cena 3D do terreno natural até o galpão e o prédio prontos; casa 3D que mostra cada disciplina de projeto.
-COLOUR and TYPE: azul-marinho e dourado da marca em campos cheios; branco nas seções de leitura; Archivo expandida nos títulos.
-LAYOUT: abertura de tela cheia com a maquete à direita e controles de etapa; listas técnicas; casa interativa; faixa dourada; mapa.
+VOICE: técnico, direto, seguro; poucas palavras, nada de jargão de marketing.
+IDEA: duas portas de entrada — a obra de infraestrutura e a edificação — e, depois de escolher, só o essencial.
+PICTURE: vídeo real da evolução de uma obra, a torre de vidro concluída ao pôr do sol e as fotos das obras do portfólio.
+COLOUR and TYPE: azul-marinho e dourado da marca; branco e névoa nas seções de leitura; Archivo larga nos títulos.
+LAYOUT: portal dividido em duas metades que se expandem; páginas curtas com serviços em três colunas, obras em grade e clientes em sequência.
 */
 @font-face{font-family:"Archivo";src:url("archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
   color-scheme:light;
-  --navy:#232F5F;--navy-2:#2B3B66;--navy-3:#1A2349;--gold:#C7AB69;--gold-soft:#E3D2A6;
-  --ink:#1E2547;--muted:#535B78;--paper:#FFFFFF;--line:rgba(35,47,95,.14);--fill:#8FA8E0;
+  --navy:#232F5F;--navy-2:#2B3B66;--navy-3:#1A2349;--deep:#0F1530;--gold:#C7AB69;--gold-soft:#E3D2A6;
+  --ink:#1E2547;--muted:#596180;--paper:#FFFFFF;--mist:#F4F5F9;--line:rgba(35,47,95,.14);
   --wide:"wdth" 118;--max:1200px;--gut:max(5vw,18px);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,svg,canvas{display:block;max-width:100%}
+img,svg,canvas,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-variation-settings:var(--wide);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(32px,3.5vw,48px);line-height:1.06}
-h2{font-size:clamp(28px,3.1vw,40px);line-height:1.08}
+h1,h2,h3{font-variation-settings:var(--wide);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(36px,4.3vw,60px);line-height:1.02}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.04}
 h3{font-size:20px;line-height:1.2}
 p{margin:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.band{padding:clamp(56px,8vw,112px) 0}
+.band{padding:clamp(64px,9vw,120px) 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--navy);padding:10px 14px;border-radius:6px;z-index:100}
 .skip:focus{left:12px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* vistas: portal, infraestrutura, edificações */
+body[data-view=home] .top,body[data-view=home] main,body[data-view=home] footer{display:none}
+body:not([data-view=home]) .portal{display:none}
+body[data-view=infra] #edificacoes,body[data-view=edif] #infraestrutura{display:none}
+body[data-view=edif] [data-only=infra]{display:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:8px;font:600 16px/1.2 "Archivo",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn svg{width:20px;height:20px;flex:none}
@@ -62,24 +68,54 @@ p{margin:0}
 .btn-line{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(26,35,73,.35)}
 .btn-line:hover{border-color:#fff}
 
+/* portal de entrada */
+.portal{position:relative;display:flex;height:100vh;height:100svh;min-height:540px;background:var(--deep);overflow:hidden}
+.portal-top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:center;padding:clamp(22px,4.5vh,44px) var(--gut) 60px;pointer-events:none;background:linear-gradient(180deg,rgba(12,17,40,.72),rgba(12,17,40,0))}
+.portal-top img{height:clamp(42px,4.6vw,58px);width:auto}
+.door{position:relative;flex:1 1 0;display:flex;align-items:flex-end;color:#fff;text-decoration:none;overflow:hidden;transition:flex-grow .8s cubic-bezier(.2,.7,.2,1)}
+.door+.door{border-left:1px solid rgba(199,171,105,.6)}
+.door video,.door img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
+.door-edif img{object-position:50% 40%}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,17,40,0) 30%,rgba(12,17,40,.86) 100%)}
+.door-body{position:relative;z-index:2;display:grid;gap:14px;padding:clamp(28px,4vw,60px);max-width:640px}
+.door-title{font-variation-settings:"wdth" 125;font-weight:600;font-size:clamp(40px,4.5vw,78px);white-space:nowrap;line-height:.95;letter-spacing:-.025em}
+.door-desc{font-size:clamp(15px,1.2vw,18px);line-height:1.5;color:rgba(255,255,255,.84);max-width:26em;min-height:3em}
+.door-go{display:inline-flex;align-items:center;gap:14px;margin-top:8px;font-weight:600;font-size:16px;color:var(--gold)}
+.door-go i{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;transition:background .3s,color .3s}
+.door-go svg{width:18px;height:18px}
+.door:hover .door-go i,.door:focus-visible .door-go i{background:var(--gold);color:var(--navy-3)}
+.door:focus-visible{outline-offset:-8px}
+@media (hover:hover) and (min-width:761px){
+  .door:hover{flex-grow:1.3}
+  .door:hover video,.door:hover img{transform:scale(1.04)}
+  .portal:has(.door:hover) .door:not(:hover) video,.portal:has(.door:hover) .door:not(:hover) img{filter:brightness(.5) saturate(.75)}
+}
+@media (max-width:760px){
+  .portal{flex-direction:column}
+  .door+.door{border-left:0;border-top:1px solid rgba(199,171,105,.6)}
+  .door-body{padding:22px var(--gut) 26px;gap:8px}
+  .door-title{font-size:clamp(34px,10vw,48px)}
+  .door-desc{font-size:14.5px;min-height:0}
+  .door-go{margin-top:2px}
+  .door-go i{width:38px;height:38px}
+  .door-infra .door-body{padding-top:96px}
+}
+
 /* cabeçalho */
 .top{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .brand{display:flex;flex:none}
 .brand img{height:42px;width:auto}
 .nav{display:flex;gap:2px;margin-left:auto}
-.nav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:15px;padding:10px 11px;border-radius:6px}
+.nav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px}
 .nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .top .btn{min-height:42px;padding:8px 16px;font-size:15px}
 .menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:48px;height:48px;border-radius:8px;cursor:pointer}
 .menu svg{width:26px;height:26px;margin:auto}
-/* abas */
 .tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);margin-left:12px}
 .tabs button{border:0;background:none;color:rgba(255,255,255,.8);font:600 15px/1 "Archivo",sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:42px;white-space:nowrap;transition:background .2s,color .2s}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{background:var(--gold);color:var(--navy-3)}
-[role=tabpanel][hidden]{display:none}
-@media (min-width:1021px) and (max-width:1200px){.nav a[href="#processo"]{display:none}}
 @media (max-width:1020px){
   html{scroll-padding-top:132px}
   .top .wrap{flex-wrap:wrap;row-gap:0}
@@ -90,11 +126,13 @@ p{margin:0}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy);padding:8px var(--gut) 20px;border-bottom:1px solid rgba(255,255,255,.1)}
   .nav.open{display:flex}
   .nav a{font-size:17px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0}
+  body[data-view=edif] .nav [data-only=infra]{display:none}
 }
+
 /* abertura */
 .hero{background:radial-gradient(120% 90% at 72% 40%,#2f3f78 0%,var(--navy) 46%,#1b2550 100%);color:#fff}
 .hero.alt{background:radial-gradient(120% 90% at 72% 45%,#33467f 0%,#24305f 48%,#1a2349 100%)}
-.hero-main{position:relative;min-height:min(840px,calc(100vh - 72px));display:flex;flex-direction:column}
+.hero-main{position:relative;min-height:min(820px,calc(100vh - 72px));display:flex;flex-direction:column}
 .hero-main>.wrap{width:100%}
 .stage{position:absolute;inset:0;overflow:hidden}
 .stage canvas,.stage .poster,.stage video{position:absolute;inset:0;width:100%;height:100%;max-width:none}
@@ -103,12 +141,12 @@ p{margin:0}
 .stage.ready .poster{opacity:0;pointer-events:none}
 .stage canvas{cursor:grab;touch-action:pan-y}
 .stage canvas:active{cursor:grabbing}
-.hero-main::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(28,38,80,.92) 0%,rgba(28,38,80,.72) 30%,rgba(28,38,80,0) 52%)}
+.hero-main::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(24,33,72,.9) 0%,rgba(24,33,72,.66) 30%,rgba(24,33,72,0) 54%)}
 .hero-copy,.player-wrap{position:relative;z-index:2;pointer-events:none}
 .hero-copy>*,.player-wrap>*{pointer-events:auto}
 .hero-copy{flex:1;display:flex;align-items:center;padding-top:clamp(36px,5vw,64px);padding-bottom:24px}
-.hero-text{display:grid;gap:22px;max-width:580px}
-.hero-text .lead{font-size:clamp(17px,1.4vw,19px);color:rgba(255,255,255,.84)}
+.hero-text{display:grid;gap:22px;max-width:560px}
+.hero-text .lead{font-size:clamp(17px,1.4vw,19px);color:rgba(255,255,255,.86);max-width:30em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .player-wrap{padding-bottom:24px;display:flex;justify-content:flex-end}
 .player{width:min(660px,100%);background:rgba(14,20,48,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;display:grid;gap:12px}
@@ -116,16 +154,10 @@ p{margin:0}
 .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px}
 .cap strong{font-variation-settings:var(--wide);font-size:18px;color:var(--gold)}
 .cap span{font-size:15px;color:rgba(255,255,255,.82)}
-.cap .legend{display:none;gap:14px;font-size:14px;color:#fff}
-.cap .legend.on{display:inline-flex}
-.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .bar{display:flex;align-items:center;gap:10px}
 .pp{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer}
 .pp svg{width:18px;height:18px}
-.pp[hidden]{display:none}
-.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
-.chips.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.chips.auto [aria-current=step] .fill{transition:width 3.9s linear}
+.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1}
 .chips button{position:relative;width:100%;min-height:44px;padding:16px 4px 6px;border:0;background:none;color:rgba(255,255,255,.62);font:500 13px/1.2 "Archivo",sans-serif;cursor:pointer;text-align:left}
 .chips button::before{content:"";position:absolute;left:0;right:0;top:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
 .chips .fill{position:absolute;left:0;top:6px;height:3px;border-radius:2px;background:var(--gold);width:0}
@@ -133,13 +165,13 @@ p{margin:0}
 .chips button.done .fill{width:100%}
 .chips button:hover{color:#fff}
 .chips .num{display:none}
-.creds-band{position:relative;z-index:2;background:rgba(14,20,48,.55);border-top:1px solid rgba(255,255,255,.08)}
-.creds{list-style:none;margin:0 auto;padding-top:20px;padding-bottom:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.76)}
-.creds b{display:block;color:var(--gold);font-weight:600;font-size:15px}
+.creds-band{position:relative;z-index:2;background:rgba(14,20,48,.6);border-top:1px solid rgba(255,255,255,.08)}
+.creds{list-style:none;margin:0 auto;padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.74)}
+.creds b{display:block;color:var(--gold);font-weight:600;font-size:clamp(17px,1.6vw,22px);font-variation-settings:var(--wide);margin-bottom:2px}
 @media (max-width:900px){
   .hero-main{min-height:0}
   .hero-main::before{display:none}
-  .stage{position:relative;inset:auto;height:clamp(340px,92vw,460px);order:2}
+  .stage{position:relative;inset:auto;height:clamp(320px,88vw,460px);order:2}
   .stage .poster,.stage video{object-position:62% center}
   .hero-copy{order:1;padding-bottom:8px}
   .player-wrap{order:3;padding-top:4px}
@@ -149,33 +181,57 @@ p{margin:0}
   .chips .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .chips .num{display:block;font-size:14px;font-weight:600}
   .cap span{font-size:14px}
-  .creds{grid-template-columns:minmax(0,1fr)}
 }
 
-/* infraestrutura */
-.services .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
-.services-head{align-self:start;position:sticky;top:104px;display:grid;gap:18px}
-.services-head p{color:var(--muted);max-width:30em}
-.art{padding:16px 18px;border-left:3px solid var(--gold);background:#F6F7FB;font-size:15px;line-height:1.5;color:var(--ink)}
-.group+.group{margin-top:48px}
-.group-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:15px;color:var(--muted);padding-bottom:12px;border-bottom:2px solid var(--navy)}
-.group-title strong{font-variation-settings:var(--wide);font-size:22px;color:var(--navy);font-weight:700}
-.svc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
-.svc h3{color:var(--navy)}
-.svc .get{grid-column:2;font-size:14.5px;color:var(--muted);line-height:1.5}
-.svc .get b{color:var(--navy);font-weight:600}
-.svc.lot .lot-list{grid-column:2;list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;counter-reset:lot}
-.lot-list li{counter-increment:lot;display:grid;grid-template-columns:28px 1fr;align-content:start;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
-.lot-list li::before{content:counter(lot,decimal-leading-zero);grid-row:1/3;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
-.lot-list b{color:var(--navy);font-weight:600}
-.lot-list span{color:var(--muted)}
-@media (max-width:1100px){.svc.lot .lot-list{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:860px){.svc.lot .lot-list{grid-column:1}}
-.services.edif{background:#F7F8FB}
+/* cabeçalho de seção */
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;align-items:end}
+.sec-head p{color:var(--muted);font-size:18px;max-width:32em}
+@media (max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+
+/* serviços de infraestrutura */
+.svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:2px solid var(--navy)}
+.svc3 .col{padding:28px 32px 0 0}
+.svc3 .col+.col{padding-left:32px;border-left:1px solid var(--line)}
+.col h3{font-size:24px;color:var(--navy)}
+.col .where{font-size:15px;color:var(--muted);margin-top:4px}
+.col ul{list-style:none;margin:20px 0 0;padding:0}
+.col li{padding:13px 0;border-top:1px solid var(--line);font-size:17px}
+@media (max-width:860px){.svc3{grid-template-columns:minmax(0,1fr)}.svc3 .col,.svc3 .col+.col{padding:26px 0 8px;border-left:0}}
+
+.lot{margin-top:64px;background:var(--navy);color:#fff;border-radius:18px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:28px clamp(28px,4vw,56px)}
+.lot h3{font-size:clamp(24px,2.3vw,32px);line-height:1.1}
+.lot-intro{display:grid;gap:14px;align-content:start}
+.lot-intro p{color:rgba(255,255,255,.75);font-size:16px}
+.lot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;counter-reset:lot}
+.lot-list li{counter-increment:lot;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px;line-height:1.35;color:rgba(255,255,255,.92)}
+.lot-list li::before{content:counter(lot,decimal-leading-zero);color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:1020px){.lot{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.lot-list{grid-template-columns:minmax(0,1fr)}.lot{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));border-radius:0}}
+
+/* obras */
+.obras{background:var(--mist)}
+.obras-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:44px}
+.obras-grid figure{position:relative;margin:0;overflow:hidden;border-radius:12px;aspect-ratio:5/3;background:#d9dce6}
+.obras-grid figure.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.obras-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.obras-grid figure:hover img{transform:scale(1.04)}
+.obras-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(12,17,40,0),rgba(12,17,40,.82));color:rgba(255,255,255,.8);font-size:14px;line-height:1.35}
+.obras-grid figcaption b{display:block;color:#fff;font-size:16px;font-weight:600}
+.obras-grid .big figcaption{padding:60px 22px 20px}
+.obras-grid .big figcaption b{font-size:clamp(18px,1.8vw,24px);font-variation-settings:var(--wide)}
+@media (max-width:760px){.obras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.obras-grid figure.big{grid-row:auto;aspect-ratio:5/3}.obras-grid figcaption{padding:34px 10px 10px;font-size:13px}.obras-grid figcaption b{font-size:14.5px}}
+
+/* clientes */
+.clients-box{margin-top:44px;padding-top:32px;border-top:2px solid var(--navy);overflow:hidden}
+.clients{list-style:none;margin:0 0 0 -1.56em;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;row-gap:6px;font-variation-settings:"wdth" 112;font-weight:500;font-size:clamp(20px,2.3vw,31px);line-height:1.35;color:var(--navy);letter-spacing:-.01em}
+.clients li::before{content:"";display:inline-block;width:.32em;height:.32em;margin:0 .62em;background:var(--gold);transform:rotate(45deg) translateY(-.22em)}
+
+/* edificações */
+.services.edif{background:var(--mist)}
 .services .wrap.edif-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:start}
 .edif-grid .edif-model{grid-column:2;grid-row:1}
 .edif-grid .edif-list{grid-column:1;grid-row:1}
-.edif-grid .services-head{position:static;margin-bottom:28px}
+.edif-list .sec-head{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
 .edif-model{position:sticky;top:110px;height:min(520px,calc(100vh - 150px));border-radius:16px;overflow:hidden;background:radial-gradient(90% 80% at 50% 45%,#2c3a70 0%,#1d2754 60%,#161e44 100%)}
 .edif-model canvas,.edif-model .poster{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .edif-model .poster{object-fit:cover;transition:opacity .6s}
@@ -183,39 +239,26 @@ p{margin:0}
 .edif-model canvas{cursor:grab;touch-action:pan-y}
 .model-cap{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(14,20,48,.72);color:#fff;padding:8px 12px;border-radius:8px;font-size:15px}
 .model-cap b{color:var(--gold);font-weight:600}
-.edif .svc{padding-left:16px;margin-left:-19px;border-left:3px solid transparent;transition:border-color .3s,background .3s}
-.edif .svc.on{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(199,171,105,.14),rgba(199,171,105,0) 75%)}
-@media (max-width:1100px){.edif .svc{grid-template-columns:minmax(0,1fr)}.edif .svc .get{grid-column:1}}
+.group+.group{margin-top:40px}
+.group-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:15px;color:var(--muted);padding-bottom:12px;border-bottom:2px solid var(--navy)}
+.group-title strong{font-variation-settings:var(--wide);font-size:22px;color:var(--navy);font-weight:700}
+.svc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;padding:20px 16px 20px;margin-left:-19px;border-left:3px solid transparent;border-bottom:1px solid var(--line);transition:border-color .3s,background .3s}
+.svc h3{color:var(--navy);font-size:19px}
+.svc p{color:var(--muted);font-size:16px}
+.svc.on{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(199,171,105,.16),rgba(199,171,105,0) 75%)}
+@media (max-width:1100px){.svc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
   .services .wrap.edif-grid{grid-template-columns:minmax(0,1fr)}
   .edif-grid .edif-model,.edif-grid .edif-list{grid-column:1;grid-row:auto}
   .edif-model{top:124px;height:38vh;min-height:250px;z-index:3;margin:0 calc(-1 * var(--gut));border-radius:0;box-shadow:0 10px 24px rgba(10,14,36,.35)}
-  .edif .svc{margin-left:-11px;padding-left:8px}
+  .svc{margin-left:-11px;padding-left:8px}
 }
-@media (prefers-reduced-motion:reduce){.edif .svc,.edif-model .poster{transition:none}}
-
-@media (max-width:860px){
-  .services .wrap{grid-template-columns:minmax(0,1fr)}
-  .services-head{position:static}
-  .svc{grid-template-columns:minmax(0,1fr)}
-  .svc .get{grid-column:1}
-}
-
-/* público */
-.audience{background:var(--gold);color:var(--navy-3)}
-.audience h2{max-width:20em}
-.aud{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--navy-3)}
-.aud li{padding:22px 20px 6px 0;display:grid;gap:10px;align-content:start}
-.aud li+li{padding-left:20px;border-left:1px solid rgba(26,35,73,.25)}
-.aud h3{font-size:19px}
-.aud p{font-size:15.5px;line-height:1.5}
-@media (max-width:1000px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}.aud li,.aud li+li{padding:20px 0;border-left:0;border-bottom:1px solid rgba(26,35,73,.25)}.aud li:nth-child(odd){padding-right:20px}.aud li:nth-child(even){padding-left:20px;border-left:1px solid rgba(26,35,73,.25)}}
-@media (max-width:560px){.aud{grid-template-columns:minmax(0,1fr)}.aud li:nth-child(n){padding:18px 0;border-left:0}}
 
 /* processo */
+.process{background:var(--mist)}
 .steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
-.steps li{position:relative;padding:28px 24px 0 0;border-top:2px solid var(--line);display:grid;gap:10px;align-content:start;counter-increment:s}
-.steps li::before{content:counter(s);font-variation-settings:var(--wide);font-weight:700;font-size:44px;line-height:1;color:var(--navy)}
+.steps li{position:relative;padding:26px 24px 0 0;border-top:2px solid var(--line);display:grid;gap:8px;align-content:start;counter-increment:s}
+.steps li::before{content:counter(s);font-variation-settings:var(--wide);font-weight:700;font-size:40px;line-height:1;color:var(--navy)}
 .steps li::after{content:"";position:absolute;top:-2px;left:0;width:56px;height:2px;background:var(--gold)}
 .steps h3{color:var(--navy)}
 .steps p{color:var(--muted);font-size:16px}
@@ -225,19 +268,17 @@ p{margin:0}
 /* atuação */
 .reach{background:var(--navy-2);color:#fff}
 .reach .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
-.map{width:100%;max-width:560px;justify-self:center}
+.map{width:100%;max-width:520px;justify-self:center}
 .map .uf{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.35);stroke-width:.8;stroke-linejoin:round}
 .map .uf.sul{fill:var(--gold);stroke:var(--navy-2)}
 .map-label{font:600 15px "Archivo",sans-serif;fill:#fff}
-.reach-text{display:grid;gap:22px}
-.reach-text p{color:rgba(255,255,255,.82)}
-.key{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:16px}
+.reach-text{display:grid;gap:24px}
+.key{list-style:none;padding:0;margin:0;display:grid;gap:18px}
 .key li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start}
 .key i{width:28px;height:20px;border-radius:3px;margin-top:3px}
 .key b{display:block;font-size:18px;font-variation-settings:var(--wide)}
 .key span{color:rgba(255,255,255,.75);font-size:15.5px}
-.credit{font-size:13px;color:rgba(255,255,255,.45)}
-@media (max-width:860px){.reach .wrap{grid-template-columns:minmax(0,1fr)}.map{max-width:440px}}
+@media (max-width:860px){.reach .wrap{grid-template-columns:minmax(0,1fr)}.map{max-width:420px}}
 
 /* equipe */
 .about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -245,19 +286,19 @@ p{margin:0}
 .about-mark .topo{position:absolute;inset:0;width:100%;height:100%}
 .about-mark img{width:48%;position:relative}
 .about-text{display:grid;gap:20px}
-.about-text>p{max-width:36em}
+.about-text>p{max-width:34em;color:var(--muted);font-size:18px}
 .quals{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
-.quals li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.quals li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
 .quals b{color:var(--navy);font-weight:600}
 .quals span{color:var(--muted)}
-@media (max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about-mark{max-width:300px}}
+@media (max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about-mark{display:none}}
 @media (max-width:480px){.quals li{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* contato */
 .contact{background:var(--navy-3);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
 .contact-info{display:grid;gap:22px}
-.contact-info p{color:rgba(255,255,255,.8);max-width:30em}
+.contact-info p{color:rgba(255,255,255,.8);max-width:30em;font-size:18px}
 .channels{display:grid;gap:12px;margin-top:6px}
 .channel{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:10px;text-decoration:none;transition:border-color .2s,background .2s}
 .channel:hover{border-color:var(--gold);background:rgba(255,255,255,.03)}
@@ -271,7 +312,7 @@ form .hint{color:var(--muted);font-size:15px;margin-top:-6px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:6px;font-size:14.5px;font-weight:600;color:var(--navy)}
 input,select,textarea{font:400 16px/1.4 "Archivo",sans-serif;color:var(--ink);background:#F6F7FB;border:1px solid #CDD2E0;border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:100px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(199,171,105,.45);background:#fff}
 form .btn{width:100%}
 .sent{font-size:15px;color:var(--navy);background:#F3EBD7;border-radius:8px;padding:12px 14px}
@@ -288,23 +329,47 @@ footer a:hover{color:#fff}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(10,20,50,.35);transition:transform .2s}
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:32px;height:32px}
-@media (prefers-reduced-motion:reduce){.wa-float,.btn,.channel,.disc button,.stage .poster,.house .poster{transition:none}}
+@media (prefers-reduced-motion:reduce){.wa-float,.btn,.channel,.stage .poster,.svc,.obras-grid img,.door,.door video,.door img{transition:none}}
 </style>
 </head>
-<body data-tab="infra">
+<body data-view="home">
+<script>{const h=location.hash;document.body.dataset.view=/^#edif/.test(h)?'edif':(!h||h==='#'||h==='#inicio')?'home':'infra'}</script>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ================= PORTAL ================= -->
+<section class="portal" id="inicio" aria-label="Escolha a área">
+  <h1 class="sr">Sales Engenharia: infraestrutura e edificações</h1>
+  <div class="portal-top"><img src="logo-claro.svg" alt="Sales Engenharia" width="172" height="58"></div>
+  <a class="door door-infra" href="#infraestrutura">
+    <video id="portalVideo" muted playsinline autoplay loop preload="auto" poster="portal-infra.jpg" aria-hidden="true"><source src="portal-infra.mp4" type="video/mp4"></video>
+    <span class="door-body">
+      <span class="door-title">Infraestrutura</span>
+      <span class="door-desc">Terraplenagem, contenções, drenagem, pavimentação e loteamentos.</span>
+      <span class="door-go"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Entrar</span>
+    </span>
+  </a>
+  <a class="door door-edif" href="#edificacoes">
+    <img src="portal-edif.jpg" alt="" width="880" height="1229">
+    <span class="door-body">
+      <span class="door-title">Edificações</span>
+      <span class="door-desc">Arquitetura, estrutura, instalações, 3D e design de interiores.</span>
+      <span class="door-go"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Entrar</span>
+    </span>
+  </a>
+</section>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#infraestrutura" aria-label="Sales Engenharia, início"><img src="logo-claro.svg" alt="Sales Engenharia" width="125" height="42"></a>
+    <a class="brand" href="#inicio" aria-label="Sales Engenharia, voltar ao início"><img src="logo-claro.svg" alt="Sales Engenharia" width="125" height="42"></a>
     <div class="tabs" role="tablist" aria-label="Áreas da Sales Engenharia">
       <button type="button" role="tab" id="tab-infra" data-tab="infra" aria-controls="infraestrutura" aria-selected="true">Infraestrutura</button>
       <button type="button" role="tab" id="tab-edif" data-tab="edif" aria-controls="edificacoes" aria-selected="false" tabindex="-1">Edificações</button>
     </div>
     <nav class="nav" id="nav" aria-label="Seções">
       <a href="#infra-servicos" id="navServ">Serviços</a>
-      <a href="#processo">Como trabalhamos</a>
-      <a href="#atuacao">Atuação</a>
+      <a href="#obras" data-only="infra">Obras</a>
+      <a href="#clientes" data-only="infra">Clientes</a>
+      <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-gold" data-wa href="https://wa.me/5547992524497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir orçamento</a>
@@ -316,24 +381,24 @@ footer a:hover{color:#fff}
 
 <main id="conteudo">
 
-<!-- ================= ABA INFRAESTRUTURA ================= -->
+<!-- ================= INFRAESTRUTURA ================= -->
 <div role="tabpanel" id="infraestrutura" aria-labelledby="tab-infra">
 <section class="hero">
   <div class="hero-main">
     <div class="stage" id="stage">
       <img class="poster" src="hero-poster.jpg" alt="" aria-hidden="true">
-      <video id="obra" muted playsinline autoplay loop preload="auto" poster="hero-poster.jpg" aria-label="Vídeo da evolução de uma obra de infraestrutura: terreno natural, terraplenagem com contenções, drenagem, construção do galpão e do prédio, pavimentação e obra concluída.">
+      <video id="obra" muted playsinline loop preload="metadata" poster="hero-poster.jpg" aria-label="Vídeo da evolução de uma obra de infraestrutura: terreno natural, terraplenagem com contenções, drenagem, construção do galpão e do prédio, pavimentação e obra concluída.">
         <source src="obra-m.mp4" type="video/mp4" media="(max-width: 700px)">
         <source src="obra.mp4" type="video/mp4">
       </video>
     </div>
     <div class="wrap hero-copy">
       <div class="hero-text">
-        <h1>Projetos e gerenciamento de infraestrutura para todo o Brasil e execução de obras no Sul</h1>
-        <p class="lead">Terraplenagem, contenções, drenagem, pavimentação e loteamentos, com gerenciamento de obras do orçamento à medição final.</p>
+        <h1>Infraestrutura do terreno à obra pronta</h1>
+        <p class="lead">Projetos e gerenciamento para todo o Brasil. Execução de obras no Sul.</p>
         <div class="ctas">
-          <a class="btn btn-gold" data-wa href="https://wa.me/5547992524497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir orçamento no WhatsApp</a>
-          <a class="btn btn-line" href="#infra-servicos">Ver serviços</a>
+          <a class="btn btn-gold" data-wa href="https://wa.me/5547992524497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir orçamento</a>
+          <a class="btn btn-line" href="#obras">Ver obras</a>
         </div>
       </div>
     </div>
@@ -342,7 +407,7 @@ footer a:hover{color:#fff}
         <div class="cap" aria-live="polite"><strong id="capT">Terreno natural</strong><span id="capD"></span></div>
         <div class="bar">
           <button class="pp" id="pp" type="button" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" fill="currentColor" id="ppIcon"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
-          <ol class="chips six" id="chips">
+          <ol class="chips" id="chips">
             <li><button type="button" data-s="0"><span class="fill"></span><span class="lbl">Terreno</span><span class="num" aria-hidden="true">1</span></button></li>
             <li><button type="button" data-s="1"><span class="fill"></span><span class="lbl">Terraplenagem</span><span class="num" aria-hidden="true">2</span></button></li>
             <li><button type="button" data-s="2"><span class="fill"></span><span class="lbl">Drenagem</span><span class="num" aria-hidden="true">3</span></button></li>
@@ -356,108 +421,101 @@ footer a:hover{color:#fff}
   </div>
   <div class="creds-band">
     <ul class="wrap creds">
-      <li><b>Geotecnia e pavimentação</b>Especialização em engenharia geotécnica e de pavimentação</li>
-      <li><b>Certificação PMP</b>Gerenciamento de obras</li>
-      <li><b>AutoCAD Civil 3D</b>Modelagem de terreno, greides, redes e volumes</li>
-      <li><b>ART em todo serviço</b>Responsabilidade técnica registrada no CREA</li>
+      <li><b>650 mil m³</b>de terraplenagem e aterro executados</li>
+      <li><b>100 mil m²</b>de pavimentação executada</li>
+      <li><b>30+ empresas</b>atendidas</li>
+      <li><b>PMP e ART</b>gestão certificada e responsabilidade técnica</li>
     </ul>
   </div>
 </section>
 
-<section class="band services" id="infra-servicos">
+<section class="band" id="infra-servicos">
   <div class="wrap">
-    <div class="services-head">
-      <h2>Serviços de infraestrutura</h2>
-      <p>Do levantamento do terreno à obra pronta. Os projetos são entregues em DWG e PDF, com memorial, quantitativos e responsabilidade técnica.</p>
-      <p class="art">Todo projeto e toda obra têm ART emitida no CREA, com engenheiro responsável do início ao fim.</p>
+    <div class="sec-head">
+      <h2>Serviços</h2>
+      <p>Do levantamento do terreno à obra pronta, com ART em todas as etapas.</p>
     </div>
-    <div>
-      <div class="group">
-        <p class="group-title"><strong>Projetos</strong><span>Para todo o Brasil</span></p>
-        <article class="svc">
-          <h3>Terraplenagem</h3>
-          <p>Plataformas, greides e taludes definidos sobre o levantamento topográfico, com corte e aterro equilibrados para reduzir bota-fora e empréstimo.</p>
-          <p class="get"><b>Você recebe:</b> planta de terraplenagem, perfis e seções transversais, quadro de volumes e notas de serviço.</p>
-        </article>
-        <article class="svc">
-          <h3>Geotecnia e contenções</h3>
-          <p>Leitura de sondagens, estabilidade de taludes, cortinas atirantadas, muros de arrimo e aterros sobre solo mole, para decidir a solução antes de gastar na obra.</p>
-          <p class="get"><b>Você recebe:</b> parecer técnico, análise de estabilidade e projeto da contenção ou do reforço.</p>
-        </article>
-        <article class="svc">
-          <h3>Drenagem pluvial</h3>
-          <p>Redes, bocas de lobo, canaletas, galerias e dissipadores dimensionados pela área de contribuição e pela chuva de projeto da região.</p>
-          <p class="get"><b>Você recebe:</b> planta da rede, perfis longitudinais, memorial de cálculo e quantitativos.</p>
-        </article>
-        <article class="svc">
-          <h3>Pavimentação</h3>
-          <p>Asfalto, blocos intertravados (paver) e pavimento de concreto, com camadas dimensionadas para o tráfego e o solo do local.</p>
-          <p class="get"><b>Você recebe:</b> dimensionamento, seções-tipo, detalhes construtivos e quantitativos.</p>
-        </article>
-        <article class="svc lot">
-          <h3>Projetos completos para loteamentos</h3>
-          <p>Todos os projetos que a prefeitura e as concessionárias pedem para aprovar e implantar um loteamento, feitos ou coordenados por nós em um único pacote, compatibilizados entre si.</p>
-          <ol class="lot-list">
-            <li><b>Levantamento planialtimétrico cadastral</b><span>topografia do terreno, divisas, árvores e interferências</span></li>
-            <li><b>Sondagens e estudo geotécnico</b><span>tipo de solo, nível d’água e capacidade de suporte</span></li>
-            <li><b>Estudo de viabilidade</b><span>consulta à prefeitura, aproveitamento da área e custo estimado</span></li>
-            <li><b>Projeto urbanístico</b><span>quadras, lotes, áreas verdes, institucionais e sistema viário</span></li>
-            <li><b>Projeto geométrico viário</b><span>eixos, greides, perfis e seções das ruas</span></li>
-            <li><b>Projeto de terraplenagem</b><span>platôs, taludes e quadro de volumes de corte e aterro</span></li>
-            <li><b>Projeto de contenções e taludes</b><span>muros, cortinas e estabilidade, quando o relevo exigir</span></li>
-            <li><b>Projeto de drenagem pluvial</b><span>redes, bocas de lobo, galerias e dissipadores</span></li>
-            <li><b>Projeto de pavimentação</b><span>dimensionamento das ruas em asfalto, paver ou concreto</span></li>
-            <li><b>Projeto de calçadas e acessibilidade</b><span>passeios, rampas e piso tátil</span></li>
-            <li><b>Projeto de sinalização viária</b><span>placas e pintura de faixas</span></li>
-            <li><b>Projeto de abastecimento de água</b><span>rede de distribuição, ligações e reservação</span></li>
-            <li><b>Projeto de esgotamento sanitário</b><span>rede coletora e tratamento, quando necessário</span></li>
-            <li><b>Projeto de rede elétrica</b><span>rede de distribuição conforme a concessionária</span></li>
-            <li><b>Projeto de iluminação pública</b><span>postes, luminárias e circuitos</span></li>
-            <li><b>Projeto de hidrantes</b><span>rede preventiva contra incêndio, quando exigida</span></li>
-            <li><b>Projeto paisagístico e de arborização</b><span>praças, áreas verdes e arborização das ruas</span></li>
-            <li><b>Estudos e licenciamento ambiental</b><span>controle de erosão, áreas de preservação e licenças</span></li>
-            <li><b>Memoriais descritivos dos lotes</b><span>documentação para aprovação e registro em cartório</span></li>
-            <li><b>Orçamento e cronograma de obras</b><span>quantitativos e prazos para a caução e a implantação</span></li>
-          </ol>
-          <p class="get"><b>Você recebe:</b> todos os projetos em DWG e PDF, memoriais, quantitativos e ARTs, prontos para aprovação.</p>
-        </article>
+    <div class="svc3">
+      <div class="col">
+        <h3>Projetos</h3><p class="where">Para todo o Brasil</p>
+        <ul><li>Terraplenagem e aterro</li><li>Geotecnia e contenções</li><li>Drenagem pluvial</li><li>Pavimentação</li><li>Loteamentos completos</li></ul>
       </div>
-      <div class="group">
-        <p class="group-title"><strong>Gerenciamento</strong><span>Para todo o Brasil</span></p>
-        <article class="svc">
-          <h3>Gerenciamento de obras de infraestrutura</h3>
-          <p>Planejamento, orçamento, cronograma, medições e controle de contratos de terraplenagem, contenções, drenagem, pavimentação e loteamentos, com método PMP de gerenciamento.</p>
-          <p class="get"><b>Você recebe:</b> cronograma físico-financeiro, relatórios de medição e controle de custos.</p>
-        </article>
+      <div class="col">
+        <h3>Gerenciamento</h3><p class="where">Para todo o Brasil</p>
+        <ul><li>Planejamento e orçamento</li><li>Cronograma físico-financeiro</li><li>Medições e controle de contratos</li><li>Acompanhamento técnico da obra</li></ul>
       </div>
-      <div class="group">
-        <p class="group-title"><strong>Execução de obras</strong><span>Em todo o Sul do Brasil</span></p>
-        <article class="svc">
-          <h3>Execução de obras de infraestrutura</h3>
-          <p>Terraplenagem, contenções, drenagem, pavimentação e infraestrutura de loteamentos, com equipe e equipamentos mobilizados para cada etapa.</p>
-          <p class="get"><b>Você recebe:</b> obra executada com acompanhamento técnico, diário de obra e medições.</p>
-        </article>
+      <div class="col">
+        <h3>Execução de obras</h3><p class="where">No Sul do Brasil</p>
+        <ul><li>Terraplenagem e aterro</li><li>Contenções</li><li>Drenagem</li><li>Pavimentação</li><li>Infraestrutura de loteamentos</li></ul>
       </div>
+    </div>
+
+    <div class="lot">
+      <div class="lot-intro">
+        <h3>Os 20 projetos de um loteamento</h3>
+        <p>Feitos ou coordenados por nós em um único pacote, compatibilizados entre si e prontos para aprovação.</p>
+      </div>
+      <ol class="lot-list">
+        <li>Levantamento planialtimétrico cadastral</li>
+        <li>Sondagens e estudo geotécnico</li>
+        <li>Estudo de viabilidade</li>
+        <li>Projeto urbanístico</li>
+        <li>Projeto geométrico viário</li>
+        <li>Projeto de terraplenagem</li>
+        <li>Projeto de contenções e taludes</li>
+        <li>Projeto de drenagem pluvial</li>
+        <li>Projeto de pavimentação</li>
+        <li>Projeto de calçadas e acessibilidade</li>
+        <li>Projeto de sinalização viária</li>
+        <li>Projeto de abastecimento de água</li>
+        <li>Projeto de esgotamento sanitário</li>
+        <li>Projeto de rede elétrica</li>
+        <li>Projeto de iluminação pública</li>
+        <li>Projeto de hidrantes</li>
+        <li>Projeto paisagístico e de arborização</li>
+        <li>Estudos e licenciamento ambiental</li>
+        <li>Memoriais descritivos dos lotes</li>
+        <li>Orçamento e cronograma de obras</li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="band audience">
+<section class="band obras" id="obras">
   <div class="wrap">
-    <h2>Para quem fazemos infraestrutura</h2>
-    <ul class="aud">
-      <li><h3>Loteadoras</h3><p>Projetos de infraestrutura e gerenciamento da implantação do loteamento.</p></li>
-      <li><h3>Incorporadoras</h3><p>Terraplenagem, contenções e drenagem do terreno antes do prédio começar.</p></li>
-      <li><h3>Construtoras</h3><p>Projetos executivos, gerenciamento e execução das etapas de infraestrutura.</p></li>
-      <li><h3>Empresas</h3><p>Pátios, galpões e estacionamentos com pavimento dimensionado para o uso.</p></li>
-      <li><h3>Pessoas físicas</h3><p>Aterro e preparo do lote, drenagem e contenções.</p></li>
-    </ul>
+    <div class="sec-head">
+      <h2>Obras</h2>
+      <p>Algumas das obras que executamos em Santa Catarina.</p>
+    </div>
+    <div class="obras-grid">
+      <figure class="big"><img src="obra-talude.jpg" alt="Vista aérea de encosta estabilizada em meio à mata" loading="lazy" width="678" height="407"><figcaption><b>Talude de 120 m de altura</b>Estabilização e contenção</figcaption></figure>
+      <figure><img src="obra-molhe.jpg" alt="Molhe de pedras avançando sobre o mar" loading="lazy" width="678" height="407"><figcaption><b>Molhe em Navegantes</b>Obra especial</figcaption></figure>
+      <figure><img src="obra-wellmix.jpg" alt="Vista aérea de plataformas de aterro" loading="lazy" width="678" height="407"><figcaption><b>Wellmix</b>Terraplenagem e aterro</figcaption></figure>
+      <figure><img src="obra-msc.jpg" alt="Pátio de contêineres com drenagem e pavimento" loading="lazy" width="678" height="407"><figcaption><b>MSC</b>Drenagem e pavimentação</figcaption></figure>
+      <figure><img src="obra-kingspan.jpg" alt="Escavadeiras trabalhando dentro de um galpão em construção" loading="lazy" width="678" height="407"><figcaption><b>Kingspan Isoeste</b>Terraplenagem e pavimentação</figcaption></figure>
+      <figure><img src="obra-furacao.jpg" alt="Rolo compactador sobre plataforma de aterro" loading="lazy" width="678" height="407"><figcaption><b>Furacão e Schreiber Log</b>Terraplenagem e aterro</figcaption></figure>
+      <figure><img src="obra-multiqualita.jpg" alt="Vista aérea de plataforma de aterro em área rural" loading="lazy" width="678" height="407"><figcaption><b>LPC Multiqualitá</b>Terraplenagem e aterro</figcaption></figure>
+      <figure><img src="obra-embralot.jpg" alt="Escavadeira em obra de drenagem" loading="lazy" width="678" height="407"><figcaption><b>Embralot</b>Drenagem e pavimentação</figcaption></figure>
+      <figure><img src="obra-br470.jpg" alt="Base de brita sendo compactada" loading="lazy" width="678" height="407"><figcaption><b>Base para a BR-470</b>Obra especial</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="clientes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Clientes</h2>
+      <p>Empresas que já atendemos.</p>
+    </div>
+    <div class="clients-box"><ul class="clients">
+      <li>Alfa Transportes</li><li>Baggio</li><li>Besix</li><li>Capital Realty</li><li>Carbografite</li><li>Construtora CK</li><li>Construtora Fórmula</li><li>Costa Sul Pescados</li><li>Embraed</li><li>Embralot</li><li>Epagri</li><li>Fontanive</li><li>Furacão</li><li>G. Laffitte</li><li>Kingspan Isoeste</li><li>LPC Multiqualitá</li><li>MSC</li><li>PASS-E</li><li>Peropa</li><li>Prime 3</li><li>Proaço</li><li>R7</li><li>Rocabella</li><li>Rodotac</li><li>Rogério Philippi</li><li>Rôgga Empreendimentos</li><li>Schreiber Log</li><li>Sheds</li><li>Taglog</li><li>Tecadi</li><li>Vetter</li><li>Wellmix</li>
+    </ul></div>
   </div>
 </section>
 </div>
 
-<!-- ================= ABA EDIFICAÇÕES ================= -->
-<div role="tabpanel" id="edificacoes" aria-labelledby="tab-edif" hidden>
+<!-- ================= EDIFICAÇÕES ================= -->
+<div role="tabpanel" id="edificacoes" aria-labelledby="tab-edif">
 <section class="hero alt">
   <div class="hero-main">
     <div class="stage" id="stageE">
@@ -466,10 +524,10 @@ footer a:hover{color:#fff}
     </div>
     <div class="wrap hero-copy">
       <div class="hero-text">
-        <h1>Projetos e gerenciamento de edificações para todo o Brasil</h1>
-        <p class="lead">Arquitetônico, estrutural, elétrico e hidrossanitário, com 3D e renderização, para casas, prédios, lojas e galpões. Especialistas em design de interiores.</p>
+        <h1>Edificações do projeto ao acabamento</h1>
+        <p class="lead">Projetos e gerenciamento para todo o Brasil. Especialistas em design de interiores.</p>
         <div class="ctas">
-          <a class="btn btn-gold" data-wa href="https://wa.me/5547992524497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-gold" data-wa href="https://wa.me/5547992524497"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir orçamento</a>
           <a class="btn btn-line" href="#edif-servicos">Ver serviços</a>
         </div>
       </div>
@@ -479,7 +537,7 @@ footer a:hover{color:#fff}
         <div class="cap" aria-live="polite"><strong id="capTE">Arquitetônico</strong><span id="capDE"></span></div>
         <div class="bar">
           <button class="pp" id="ppE" type="button" aria-label="Pausar troca automática"><svg viewBox="0 0 24 24" fill="currentColor" id="ppIconE"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
-          <ol class="chips six auto" id="chipsE">
+          <ol class="chips" id="chipsE">
             <li><button type="button" data-m="arq"><span class="fill"></span><span class="lbl">Arquitetura</span><span class="num" aria-hidden="true">1</span></button></li>
             <li><button type="button" data-m="str"><span class="fill"></span><span class="lbl">Estrutura</span><span class="num" aria-hidden="true">2</span></button></li>
             <li><button type="button" data-m="ele"><span class="fill"></span><span class="lbl">Elétrica</span><span class="num" aria-hidden="true">3</span></button></li>
@@ -493,10 +551,10 @@ footer a:hover{color:#fff}
   </div>
   <div class="creds-band">
     <ul class="wrap creds">
-      <li><b>Projetos compatibilizados</b>Arquitetura, estrutura e instalações conferidas juntas</li>
-      <li><b>3D e renderização</b>Imagens realistas para aprovar e vender</li>
-      <li><b>Especialistas em interiores</b>Layout, marcenaria, iluminação e acabamentos</li>
-      <li><b>ART em todo serviço</b>Responsabilidade técnica registrada no CREA</li>
+      <li><b>Compatibilizados</b>arquitetura, estrutura e instalações juntas</li>
+      <li><b>3D realista</b>para aprovar e vender</li>
+      <li><b>Interiores</b>nossa especialidade</li>
+      <li><b>ART</b>em todos os projetos</li>
     </ul>
   </div>
 </section>
@@ -509,68 +567,24 @@ footer a:hover{color:#fff}
       <p class="model-cap" id="modelCap" aria-live="polite"><b>Arquitetônico</b></p>
     </div>
     <div class="edif-list">
-    <div class="services-head">
-      <h2>Serviços de edificações</h2>
-      <p>Do primeiro estudo ao gerenciamento da obra. Todos os projetos são feitos pela mesma equipe e entregues em DWG e PDF, com memorial e responsabilidade técnica.</p>
-      <p class="art">Os projetos saem compatibilizados entre si, para a obra não parar por conflito entre estrutura, arquitetura e instalações.</p>
-    </div>
-    <div>
+      <div class="sec-head">
+        <h2>Serviços</h2>
+        <p>Todos os projetos feitos pela mesma equipe, compatibilizados e entregues em DWG e PDF.</p>
+      </div>
       <div class="group">
         <p class="group-title"><strong>Projetos</strong><span>Para todo o Brasil</span></p>
-        <article class="svc" data-m="arq">
-          <h3>Arquitetônico</h3>
-          <p>Estudo de layout, anteprojeto, projeto legal para aprovação na prefeitura e executivo detalhado.</p>
-          <p class="get"><b>Você recebe:</b> plantas, cortes, fachadas, quadro de áreas e detalhamentos.</p>
-        </article>
-        <article class="svc" data-m="str">
-          <h3>Estrutural</h3>
-          <p>Fundações, pilares, vigas e lajes dimensionados e detalhados para a obra.</p>
-          <p class="get"><b>Você recebe:</b> formas, armações, quantitativo de aço e concreto e memorial.</p>
-        </article>
-        <article class="svc" data-m="ele">
-          <h3>Elétrico</h3>
-          <p>Circuitos, quadros, iluminação e tomadas, conforme a NBR 5410 e a concessionária local.</p>
-          <p class="get"><b>Você recebe:</b> plantas de pontos e circuitos, diagrama unifilar e quadro de cargas.</p>
-        </article>
-        <article class="svc" data-m="hid">
-          <h3>Hidrossanitário</h3>
-          <p>Água fria e quente, esgoto e águas pluviais, com reservatórios e caixas dimensionados.</p>
-          <p class="get"><b>Você recebe:</b> plantas, isométricos, detalhes e memorial de cálculo.</p>
-        </article>
-        <article class="svc" data-m="r3d">
-          <h3>Modelagem 3D e renderização</h3>
-          <p>Maquete eletrônica e imagens realistas para aprovar, vender ou apresentar o projeto.</p>
-          <p class="get"><b>Você recebe:</b> imagens renderizadas de fachadas e ambientes.</p>
-        </article>
-        <article class="svc" data-m="int">
-          <h3>Design de interiores</h3>
-          <p>Nossa especialidade: layout, marcenaria, iluminação e acabamentos pensados para cada ambiente.</p>
-          <p class="get"><b>Você recebe:</b> layout, projeto de marcenaria, paginação e lista de acabamentos.</p>
-        </article>
+        <article class="svc" data-m="arq"><h3>Arquitetônico</h3><p>Do estudo de layout ao projeto legal e executivo.</p></article>
+        <article class="svc" data-m="str"><h3>Estrutural</h3><p>Fundações, pilares, vigas e lajes detalhados.</p></article>
+        <article class="svc" data-m="ele"><h3>Elétrico</h3><p>Circuitos, quadros e iluminação, conforme a NBR 5410.</p></article>
+        <article class="svc" data-m="hid"><h3>Hidrossanitário</h3><p>Água fria e quente, esgoto e águas pluviais.</p></article>
+        <article class="svc" data-m="r3d"><h3>3D e renderização</h3><p>Imagens realistas para aprovar e vender.</p></article>
+        <article class="svc" data-m="int"><h3>Design de interiores</h3><p>Layout, marcenaria, iluminação e acabamentos.</p></article>
       </div>
       <div class="group">
         <p class="group-title"><strong>Gerenciamento</strong><span>Para todo o Brasil</span></p>
-        <article class="svc" data-m="str">
-          <h3>Gerenciamento de obras</h3>
-          <p>Planejamento, orçamento, cronograma, medições e controle de contratos da obra, com método PMP de gerenciamento.</p>
-          <p class="get"><b>Você recebe:</b> cronograma físico-financeiro, relatórios de medição e controle de custos.</p>
-        </article>
+        <article class="svc" data-m="str"><h3>Gerenciamento de obras</h3><p>Orçamento, cronograma, medições e controle de custos.</p></article>
       </div>
     </div>
-    </div>
-  </div>
-</section>
-
-<section class="band audience">
-  <div class="wrap">
-    <h2>Para quem fazemos edificações</h2>
-    <ul class="aud">
-      <li><h3>Pessoas físicas</h3><p>Projeto completo da sua casa, dos primeiros esboços aos interiores.</p></li>
-      <li><h3>Incorporadoras</h3><p>Projetos compatibilizados de edifícios e imagens 3D para as vendas.</p></li>
-      <li><h3>Construtoras</h3><p>Projetos executivos e quantitativos para orçar e construir sem retrabalho.</p></li>
-      <li><h3>Comércios e empresas</h3><p>Lojas, escritórios e galpões com projeto completo e interiores.</p></li>
-      <li><h3>Escritórios de arquitetura</h3><p>Projetos complementares compatibilizados com a sua arquitetura.</p></li>
-    </ul>
   </div>
 </section>
 </div>
@@ -580,10 +594,10 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <h2>Como trabalhamos</h2>
     <ol class="steps">
-      <li><h3>Conversa</h3><p>Você conta pelo WhatsApp o que precisa e onde é. Se tiver levantamento, sondagem ou planta, já envia junto.</p></li>
-      <li><h3>Proposta</h3><p>Escopo, prazo e valor por escrito, com o que está incluído e o que não está.</p></li>
-      <li><h3>Projeto ou obra</h3><p>Desenvolvimento com revisões combinadas e acompanhamento do engenheiro responsável.</p></li>
-      <li><h3>Entrega</h3><p>Arquivos em DWG e PDF, memoriais, imagens 3D e ART. Na obra, medição final e entrega do serviço.</p></li>
+      <li><h3>Conversa</h3><p>Você conta o que precisa e envia o que já tem.</p></li>
+      <li><h3>Proposta</h3><p>Escopo, prazo e valor por escrito.</p></li>
+      <li><h3>Projeto ou obra</h3><p>Com engenheiro responsável do início ao fim.</p></li>
+      <li><h3>Entrega</h3><p>Arquivos, memoriais, ART e medição final.</p></li>
     </ol>
   </div>
 </section>
@@ -597,10 +611,9 @@ footer a:hover{color:#fff}
     </svg>
     <div class="reach-text">
       <h2>Onde atuamos</h2>
-      <p>Projetos e gerenciamento não dependem de distância: com levantamento, plantas e reuniões online, atendemos qualquer estado. A execução de obras de infraestrutura fica no Sul, onde temos equipe e fornecedores.</p>
       <ul class="key">
-        <li><i style="background:var(--gold)"></i><div><b>Execução de obras de infraestrutura</b><span>Paraná, Santa Catarina e Rio Grande do Sul, além de projetos e gerenciamento</span></div></li>
-        <li><i style="border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.07)"></i><div><b>Projetos e gerenciamento</b><span>Infraestrutura e edificações em todos os estados do Brasil</span></div></li>
+        <li><i style="background:var(--gold)"></i><div><b>Execução de obras</b><span>Paraná, Santa Catarina e Rio Grande do Sul</span></div></li>
+        <li><i style="border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.07)"></i><div><b>Projetos e gerenciamento</b><span>Todos os estados do Brasil</span></div></li>
       </ul>
     </div>
   </div>
@@ -613,14 +626,14 @@ footer a:hover{color:#fff}
       <img src="icone.svg" alt="">
     </div>
     <div class="about-text">
-      <h2>Uma equipe de engenharia do terreno ao acabamento</h2>
-      <p>A Sales Engenharia reúne engenheiros civis que cuidam da infraestrutura e da edificação. Quem projeta conhece a obra, e quem acompanha a obra conhece o projeto: as soluções saem pensadas para serem executadas, com quantitativos confiáveis e sem surpresa no canteiro.</p>
+      <h2>Engenharia do terreno ao acabamento</h2>
+      <p>Engenheiros civis que projetam, gerenciam e executam. Quem projeta conhece a obra, e o projeto sai pronto para ser construído.</p>
       <ul class="quals">
-        <li><b>Infraestrutura</b><span>Especialização em engenharia geotécnica e em engenharia de pavimentação</span></li>
-        <li><b>Edificações</b><span>Projetos arquitetônico, estrutural, elétrico e hidrossanitário; especialistas em design de interiores</span></li>
+        <li><b>Infraestrutura</b><span>Especialização em engenharia geotécnica e de pavimentação</span></li>
+        <li><b>Edificações</b><span>Arquitetura, estrutura e instalações; especialistas em interiores</span></li>
         <li><b>Gestão</b><span>Certificação PMP em gerenciamento</span></li>
         <li><b>Ferramentas</b><span>AutoCAD, Civil 3D, Revit, GEO5, Navisworks, 3ds Max, V-Ray, CYPECAD, Photoshop e MS Project</span></li>
-        <li><b>Responsabilidade</b><span>ART emitida no CREA em todos os projetos e obras</span></li>
+        <li><b>Responsabilidade</b><span>ART no CREA em todos os projetos e obras</span></li>
       </ul>
     </div>
   </div>
@@ -629,16 +642,16 @@ footer a:hover{color:#fff}
 <section class="band contact" id="contato">
   <div class="wrap">
     <div class="contact-info">
-      <h2>Fale com a Sales Engenharia</h2>
-      <p>Mande o local, o tipo de obra e o que você já tem de levantamento ou projeto. A resposta vem com os próximos passos e o que é preciso para orçar.</p>
+      <h2>Pedir orçamento</h2>
+      <p>Conte o local, o tipo de obra e o que você já tem. Respondemos com os próximos passos.</p>
       <div class="channels">
         <a class="channel" data-wa href="https://wa.me/5547992524497"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span><small>WhatsApp</small><strong>(47) 99252-4497</strong></span></a>
         <a class="channel" href="mailto:contato@salesengenharia.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>E-mail</small><strong>contato@salesengenharia.com</strong></span></a>
       </div>
     </div>
     <form id="form" novalidate>
-      <h3>Pedido de orçamento</h3>
-      <p class="hint">Preencha e envie: a mensagem abre pronta no WhatsApp.</p>
+      <h3>Envie pelo WhatsApp</h3>
+      <p class="hint">A mensagem abre pronta no WhatsApp.</p>
       <div class="row">
         <label>Nome<input name="nome" autocomplete="name" required></label>
         <label>Cidade e estado<input name="cidade" autocomplete="address-level2" placeholder="Ex.: Itajaí/SC" required></label>
@@ -650,7 +663,7 @@ footer a:hover{color:#fff}
             <option>Geotecnia e contenções</option>
             <option>Projeto de drenagem</option>
             <option>Projeto de pavimentação</option>
-            <option>Infraestrutura de loteamento</option>
+            <option>Projetos de loteamento</option>
             <option>Gerenciamento de obra de infraestrutura</option>
             <option>Execução de obra de infraestrutura</option>
           </optgroup>
@@ -659,7 +672,7 @@ footer a:hover{color:#fff}
             <option>Projeto estrutural</option>
             <option>Projeto elétrico</option>
             <option>Projeto hidrossanitário</option>
-            <option>Modelagem 3D e renderização</option>
+            <option>3D e renderização</option>
             <option>Design de interiores</option>
             <option>Projeto completo de edificação</option>
             <option>Gerenciamento de obra de edificação</option>
@@ -667,7 +680,7 @@ footer a:hover{color:#fff}
           <option>Outro</option>
         </select>
       </label>
-      <label>Mensagem<textarea name="msg" placeholder="Área do terreno ou da construção, o que precisa e o prazo"></textarea></label>
+      <label>Mensagem<textarea name="msg" placeholder="O que precisa, área e prazo"></textarea></label>
       <button class="btn btn-gold" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Enviar pelo WhatsApp</button>
       <p class="sent" id="sent" hidden role="status"></p>
     </form>
@@ -679,11 +692,11 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <img src="logo-claro.svg" alt="Sales Engenharia" width="113" height="38">
     <nav aria-label="Rodapé">
-      <a href="#infraestrutura">Infraestrutura</a><a href="#edificacoes">Edificações</a><a href="#contato">Contato</a>
+      <a href="#inicio">Início</a><a href="#infraestrutura">Infraestrutura</a><a href="#edificacoes">Edificações</a>
       <a data-wa href="https://wa.me/5547992524497">(47) 99252-4497</a>
       <a href="mailto:contato@salesengenharia.com">contato@salesengenharia.com</a>
     </nav>
-    <p>© <span id="ano">2026</span> Sales Engenharia. Projetos e obras com ART.</p>
+    <p>© <span id="ano">2026</span> Sales Engenharia</p>
   </div>
 </footer>
 
@@ -692,39 +705,47 @@ footer a:hover{color:#fff}
 <script>
 {
 const PHONE='5547992524497';
-const AREA={infra:'de infraestrutura',edif:'de edificações'};
+const AREA={infra:' de infraestrutura',edif:' de edificações',home:''};
 const waUrl=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
-const hello=k=>'Olá! Vim pelo site da Sales Engenharia e gostaria de um orçamento '+AREA[k]+'.';
+const hello=k=>'Olá! Vim pelo site da Sales Engenharia e gostaria de um orçamento'+AREA[k]+'.';
 const setWa=k=>{for(const a of document.querySelectorAll('[data-wa]')){a.href=waUrl(hello(k));a.target='_blank';a.rel='noopener'}};
 document.getElementById('ano').textContent=new Date().getFullYear();
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
-/* abas */
-const tabs=[...document.querySelectorAll('[role=tab]')];
+/* vistas: portal (home), infraestrutura, edificações */
+const body=document.body,tabs=[...document.querySelectorAll('[role=tab]')];
 const panels={infra:document.getElementById('infraestrutura'),edif:document.getElementById('edificacoes')};
+const portalVideo=document.getElementById('portalVideo');
 const sel=document.getElementById('servico');let selTouched=false;sel.addEventListener('change',()=>selTouched=true);
 const navServ=document.getElementById('navServ');
-function show(k,opts={}){
-  tabs.forEach(t=>{const on=t.dataset.tab===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});
-  for(const [key,p] of Object.entries(panels))p.hidden=key!==k;
-  document.body.dataset.tab=k;
-  navServ.href=k==='edif'?'#edif-servicos':'#infra-servicos';
-  setWa(k);
-  if(!selTouched)sel.value=k==='edif'?'Projeto arquitetônico':'Projeto de terraplenagem';
-  if(opts.hash)history.replaceState(null,'',k==='edif'?'#edificacoes':'#infraestrutura');
-  if(opts.top)window.scrollTo({top:0,behavior:'auto'});
-  document.dispatchEvent(new CustomEvent('aba',{detail:k}));
+function show(v){
+  body.dataset.view=v;
+  tabs.forEach(t=>{const on=t.dataset.tab===v;t.setAttribute('aria-selected',String(on));t.tabIndex=on||(v==='home'&&t.dataset.tab==='infra')?0:-1});
+  for(const [k,p] of Object.entries(panels))p.hidden=k!==v;
+  navServ.href=v==='edif'?'#edif-servicos':'#infra-servicos';
+  setWa(v);
+  if(!selTouched)sel.value=v==='edif'?'Projeto arquitetônico':'Projeto de terraplenagem';
+  if(v==='home'){const r=portalVideo.play();if(r&&r.catch)r.catch(()=>{})}else portalVideo.pause();
+  document.dispatchEvent(new CustomEvent('aba',{detail:v}));
+}
+const ROOT={'':'home','#':'home','#inicio':'home','#infraestrutura':'infra','#edificacoes':'edif'};
+function route(){
+  const h=location.hash;
+  let v=ROOT[h];
+  if(!v)v=/^#edif/.test(h)?'edif':/^#(infra|obras|clientes)/.test(h)?'infra':(body.dataset.view==='home'?'infra':body.dataset.view);
+  const changed=v!==body.dataset.view||!route.done;route.done=true;
+  if(changed)show(v);
+  if(h in ROOT)window.scrollTo(0,0);
+  else if(changed){const el=document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
 }
 tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>show(t.dataset.tab,{hash:true,top:true}));
-  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()}});
+  t.addEventListener('click',()=>{location.hash=t.dataset.tab==='edif'?'#edificacoes':'#infraestrutura'});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+1)%tabs.length];n.focus();n.click()}});
 });
-const fromHash=()=>{const h=location.hash;if(h==='#edificacoes'||h.startsWith('#edif'))return 'edif';if(h==='#infraestrutura'||h.startsWith('#infra'))return 'infra';return null};
-window.addEventListener('hashchange',()=>{const k=fromHash();if(k&&k!==document.body.dataset.tab){show(k,{top:location.hash==='#infraestrutura'||location.hash==='#edificacoes'});}});
-show(fromHash()||'infra',{top:false});
-if(location.hash==='#infraestrutura'||location.hash==='#edificacoes')window.scrollTo(0,0);
+window.addEventListener('hashchange',route);
+route();
 
 const form=document.getElementById('form'),sent=document.getElementById('sent');
 form.addEventListener('submit',e=>{
@@ -742,26 +763,26 @@ form.addEventListener('submit',e=>{
 }
 </script>
 <script type="module">
-import {houseScene} from './cena-real.js?v=6';
 {
 const PAUSE='<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>',PLAY='<path d="M8 5v14l11-7z"/>';
 let infraOn=false,edifOn=false;
 function initInfra(){
   if(infraOn)return;infraOn=true;
   const TXT=[
-    ['Terreno natural','Encosta com mata nativa e limpeza da área da obra.'],
-    ['Terraplenagem e contenções','Corte, aterro e cortina atirantada formando as plataformas.'],
-    ['Drenagem','Tubos de concreto, caixas e canaletas antes do pavimento.'],
-    ['Edificação','Estrutura metálica do galpão e prédio em concreto.'],
+    ['Terreno natural','Encosta com mata nativa e limpeza da área.'],
+    ['Terraplenagem e contenções','Corte, aterro e cortina atirantada.'],
+    ['Drenagem','Tubos, caixas e canaletas antes do pavimento.'],
+    ['Edificação','Galpão metálico e prédio em concreto.'],
     ['Pavimentação','Asfalto nas vias com vibroacabadora e rolos.'],
     ['Obra concluída','Vias pavimentadas, taludes gramados e paisagismo.']
   ];
   const SEG=[0,7.93,15.86,23.79,31.72,39.65,51.5];
   const v=document.getElementById('obra'),player=document.getElementById('player');
   const chips=[...document.querySelectorAll('#chips button')],capT=document.getElementById('capT'),capD=document.getElementById('capD');
-  const pp=document.getElementById('ppIcon').parentNode,ppIcon=document.getElementById('ppIcon');
+  const pp=document.getElementById('pp'),ppIcon=document.getElementById('ppIcon');
   const canHover=matchMedia('(hover: hover)').matches;
   let cur=-1,hold=null,userPaused=false,tt=0;
+  v.preload='auto';
   const setPP=p=>{ppIcon.innerHTML=p?PAUSE:PLAY;pp.setAttribute('aria-label',p?'Pausar vídeo':'Reproduzir vídeo')};
   const segOf=t=>{for(let k=SEG.length-2;k>=0;k--)if(t>=SEG[k]-.05)return k;return 0};
   function paint(){
@@ -770,9 +791,10 @@ function initInfra(){
     if(s!==cur){cur=s;capT.textContent=TXT[s][0];capD.textContent=TXT[s][1]}
     if(hold!==null&&(t>=SEG[hold+1]-.08||t<SEG[hold]-.1))v.currentTime=SEG[hold]+.02;
   }
-  (function loop(){paint();requestAnimationFrame(loop)})();
+  (function loop(){if(!v.paused||hold!==null)paint();requestAnimationFrame(loop)})();
+  paint();
   const play=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})};
-  const goTo=k=>{v.currentTime=SEG[k]+.02;if(!userPaused)play()};
+  const goTo=k=>{v.currentTime=SEG[k]+.02;paint();if(!userPaused)play()};
   chips.forEach((c,k)=>{
     c.addEventListener('mouseenter',()=>{hold=k;if(segOf(v.currentTime)!==k)goTo(k)});
     c.addEventListener('mouseleave',()=>{if(hold===k)hold=null});
@@ -787,9 +809,11 @@ function initInfra(){
   if(v.readyState>=2)ready();else v.addEventListener('loadeddata',ready,{once:true});
   player.hidden=false;play();
 }
-function initEdif(){
+async function initEdif(){
   if(edifOn)return;edifOn=true;
-  const TXT={arq:['Arquitetônico','Layout, fachadas e projeto legal para aprovação.'],str:['Estrutural','Fundações, pilares, vigas e lajes.'],ele:['Elétrico','Circuitos, quadros, iluminação e tomadas.'],hid:['Hidrossanitário','Água fria e quente, esgoto e águas pluviais.'],r3d:['3D e renderização','Maquete eletrônica e imagens realistas.'],int:['Design de interiores','Layout, marcenaria, iluminação e acabamentos.']};
+  let houseScene;
+  try{({houseScene}=await import('./cena-real.js?v=6'))}catch(e){return}
+  const TXT={arq:['Arquitetônico','Layout, fachadas e projeto legal.'],str:['Estrutural','Fundações, pilares, vigas e lajes.'],ele:['Elétrico','Circuitos, quadros e iluminação.'],hid:['Hidrossanitário','Água, esgoto e águas pluviais.'],r3d:['3D e renderização','Imagens realistas do projeto.'],int:['Design de interiores','Marcenaria, iluminação e acabamentos.']};
   const canHover=matchMedia('(hover: hover)').matches;
   /* troca automática; para numa disciplina só enquanto o mouse está sobre o texto dela */
   function cycler(els,show,box){
@@ -807,9 +831,8 @@ function initEdif(){
     go(0);
     return {toggle(){paused=!paused;paused?clearInterval(timer):start();go(i);return !paused}};
   }
-  /* abertura */
-  const stage=document.getElementById('stageE'),player=document.getElementById('playerE'),list=document.getElementById('chipsE');
-  const chips=[...list.querySelectorAll('button')],capT=document.getElementById('capTE'),capD=document.getElementById('capDE');
+  const stage=document.getElementById('stageE'),player=document.getElementById('playerE');
+  const chips=[...document.querySelectorAll('#chipsE button')],capT=document.getElementById('capTE'),capD=document.getElementById('capDE');
   const pp=document.getElementById('ppE'),ppIcon=document.getElementById('ppIconE');
   let hs=null,fillTok=0;
   try{hs=houseScene({canvas:document.getElementById('casa'),host:stage,shift:.2,onReady:()=>stage.classList.add('ready')})}catch(e){hs=null}
@@ -824,7 +847,6 @@ function initEdif(){
     },stage);
     pp.addEventListener('click',()=>{const on=c1.toggle();ppIcon.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Pausar troca automática':'Retomar troca automática')});
   }
-  /* modelo ao lado da lista de serviços */
   const box=document.getElementById('edifModel'),capM=document.getElementById('modelCap');
   let h2=null;
   try{h2=houseScene({canvas:document.getElementById('casa2'),host:box,onReady:()=>box.classList.add('ready')})}catch(e){h2=null}
@@ -832,8 +854,8 @@ function initEdif(){
   const svcs=[...document.querySelectorAll('#edif-servicos .svc[data-m]')];
   cycler(svcs,k=>{const el=svcs[k];svcs.forEach(s=>s.classList.toggle('on',s===el));h2.setMode(el.dataset.m);capM.innerHTML='';const b=document.createElement('b');b.textContent=el.querySelector('h3').textContent;capM.append(b)},box);
 }
-const run=k=>k==='edif'?initEdif():initInfra();
-run(document.body.dataset.tab);
+const run=k=>{if(k==='edif')initEdif();else if(k==='infra')initInfra()};
+run(document.body.dataset.view);
 document.addEventListener('aba',e=>run(e.detail));
 }
 </script>
