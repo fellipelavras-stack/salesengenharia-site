@@ -205,6 +205,14 @@ body[data-view=edif] [data-only=infra]{display:none}
 .lot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;counter-reset:lot}
 .lot-list li{counter-increment:lot;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px;line-height:1.35;color:rgba(255,255,255,.92)}
 .lot-list li::before{content:counter(lot,decimal-leading-zero);color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.lot-edif{grid-template-columns:minmax(0,1fr);gap:32px}
+.lot-edif .lot-intro{max-width:46em}
+.proj-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3.5vw,48px);counter-reset:lot;align-items:start}
+@media (max-width:1020px){.proj-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.proj-groups{grid-template-columns:minmax(0,1fr)}}
+.pg{break-inside:avoid;margin-bottom:30px}
+.pg h4{margin:0 0 8px;font-size:15px;font-weight:600;font-variation-settings:var(--wide);color:var(--gold)}
+.lot-edif .lot-list{grid-template-columns:minmax(0,1fr);counter-reset:none}
 @media (max-width:1020px){.lot{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.lot-list{grid-template-columns:minmax(0,1fr)}.lot{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));border-radius:0}}
 
@@ -236,6 +244,7 @@ body[data-view=edif] [data-only=infra]{display:none}
 
 /* edificações */
 .services.edif{background:var(--mist)}
+.services.edif .lot{margin-top:clamp(56px,7vw,88px)}
 .services .wrap.edif-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:start}
 .edif-grid .edif-model{grid-column:2;grid-row:1}
 .edif-grid .edif-list{grid-column:1;grid-row:1}
@@ -609,6 +618,27 @@ footer a:hover{color:#fff}
       <div class="group">
         <p class="group-title"><strong>Gerenciamento</strong><span>Para todo o Brasil</span></p>
         <article class="svc" data-m="str"><h3>Gerenciamento de obras</h3><p>Orçamento, cronograma, medições e controle de custos.</p></article>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="lot lot-edif">
+      <div class="lot-intro">
+        <h3>Todos os projetos de uma edificação</h3>
+        <p>Casas, prédios, lojas e galpões. Projetos feitos ou coordenados por nós e compatibilizados entre si.</p>
+      </div>
+      <div class="proj-groups">
+        <div class="pcol">
+        <div class="pg"><h4>Arquitetura</h4><ol class="lot-list"><li>Levantamento topográfico e cadastral</li><li>Estudo de viabilidade</li><li>Estudo preliminar e anteprojeto</li><li>Projeto legal para aprovação na prefeitura</li><li>Projeto executivo de arquitetura</li><li>Projeto de reforma e ampliação</li><li>Projeto de acessibilidade</li><li>Regularização e as built</li></ol></div>
+        <div class="pg"><h4>Estrutura</h4><ol class="lot-list"><li>Sondagem e estudo geotécnico</li><li>Projeto de fundações</li><li>Projeto estrutural em concreto armado</li><li>Projeto de estrutura metálica</li><li>Projeto de alvenaria estrutural</li><li>Projeto de contenções</li><li>Projeto de impermeabilização</li></ol></div>
+        </div>
+        <div class="pcol">
+        <div class="pg"><h4>Instalações</h4><ol class="lot-list"><li>Projeto elétrico</li><li>Projeto de SPDA (para-raios)</li><li>Projeto de cabeamento, telefonia e CFTV</li><li>Projeto de automação</li><li>Projeto de energia solar fotovoltaica</li><li>Projeto hidrossanitário</li><li>Projeto de águas pluviais e reúso</li><li>Projeto de gás</li><li>Projeto preventivo de incêndio (PPCI)</li><li>Projeto de climatização e exaustão</li></ol></div>
+        </div>
+        <div class="pcol">
+        <div class="pg"><h4>Interiores e apresentação</h4><ol class="lot-list"><li>Projeto de interiores</li><li>Projeto luminotécnico</li><li>Projeto de marcenaria</li><li>Projeto paisagístico</li><li>Maquete 3D e renderização</li></ol></div>
+        <div class="pg"><h4>Compatibilização e gestão</h4><ol class="lot-list"><li>Modelagem BIM e compatibilização</li><li>Memorial descritivo e especificações</li><li>Orçamento e cronograma de obras</li><li>Gerenciamento de obras</li></ol></div>
+        </div>
       </div>
     </div>
   </div>
