@@ -579,7 +579,9 @@ footer a:hover{color:#fff}
     <div class="edif-model" id="edifModel">
       <img class="pic on" data-p="arq" src="edif-arq.jpg" alt="" width="900" height="1000">
       <img class="pic" data-p="str" src="edif-str.jpg" alt="" width="900" height="1000" loading="lazy">
-      <img class="pic" data-p="ins" src="edif-ins.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="ele" src="edif-ele.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="hid" src="edif-hid.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="inc" src="edif-inc.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="r3d" src="edif-r3d.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="int" src="edif-int.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="ger" src="edif-ger.jpg" alt="" width="900" height="1000" loading="lazy">
@@ -596,6 +598,7 @@ footer a:hover{color:#fff}
         <article class="svc" data-m="str"><h3>Estrutural</h3><p>Fundações, pilares, vigas e lajes detalhados.</p></article>
         <article class="svc" data-m="ele"><h3>Elétrico</h3><p>Circuitos, quadros e iluminação, conforme a NBR 5410.</p></article>
         <article class="svc" data-m="hid"><h3>Hidrossanitário</h3><p>Água fria e quente, esgoto e águas pluviais.</p></article>
+        <article class="svc" data-m="inc"><h3>Prevenção e combate a incêndio</h3><p>Hidrantes, sprinklers, alarme e rotas de fuga, com aprovação no Corpo de Bombeiros.</p></article>
         <article class="svc" data-m="r3d"><h3>3D e renderização</h3><p>Imagens realistas para aprovar e vender.</p></article>
         <article class="svc" data-m="int"><h3>Design de interiores</h3><p>Layout, marcenaria, iluminação e acabamentos.</p></article>
       </div>
@@ -905,7 +908,7 @@ function initEdif(){
   const canHover=matchMedia('(hover: hover)').matches;
   const box=document.getElementById('edifModel'),capM=document.getElementById('modelCap');
   const pics=[...box.querySelectorAll('.pic')];
-  const PIC={arq:'arq',str:'str',ele:'ins',hid:'ins',r3d:'r3d',int:'int',ger:'ger'};
+  const PIC={arq:'arq',str:'str',ele:'ele',hid:'hid',inc:'inc',r3d:'r3d',int:'int',ger:'ger'};
   const svcs=[...document.querySelectorAll('#edif-servicos .svc[data-m]')];
   let i=0,hold=null,timer=0,tt=0,vis=false;
   const go=k=>{i=k;const el=svcs[k],p=PIC[el.dataset.m];svcs.forEach(s=>s.classList.toggle('on',s===el));pics.forEach(im=>im.classList.toggle('on',im.dataset.p===p));capM.innerHTML='';const b=document.createElement('b');b.textContent=el.querySelector('h3').textContent;capM.append(b)};
