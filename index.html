@@ -75,7 +75,11 @@ body[data-view=edif] [data-only=infra]{display:none}
 .door{position:relative;flex:1 1 0;display:flex;align-items:flex-end;color:#fff;text-decoration:none;overflow:hidden;transition:flex-grow .8s cubic-bezier(.2,.7,.2,1)}
 .door+.door{border-left:1px solid rgba(199,171,105,.6)}
 .door video,.door img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
-.door-edif img{object-position:50% 40%}
+.door-edif video,.door-edif img{object-position:47% 40%}
+#stageE video,#stageE .poster{object-position:47% 50%}
+@media (min-width:901px){#stageE video,#stageE .poster{object-position:47% 25%;transform:translateX(16%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}}
+@media (min-width:901px) and (max-width:1180px){#stageE video,#stageE .poster{transform:translateX(24%)}}
+#chipsE{grid-template-columns:repeat(5,minmax(0,1fr))}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,17,40,0) 30%,rgba(12,17,40,.86) 100%)}
 .door-body{position:relative;z-index:2;display:grid;gap:14px;padding:clamp(28px,4vw,60px);max-width:640px}
 .door-title{font-variation-settings:"wdth" 125;font-weight:600;font-size:clamp(40px,4.5vw,78px);white-space:nowrap;line-height:.95;letter-spacing:-.025em}
@@ -255,6 +259,8 @@ body[data-view=edif] [data-only=infra]{display:none}
 .edif-model .poster{object-fit:cover;transition:opacity .6s}
 .edif-model.ready .poster{opacity:0;pointer-events:none}
 .edif-model canvas{cursor:grab;touch-action:pan-y}
+.edif-model .pic{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .7s}
+.edif-model .pic.on{opacity:1}
 .model-cap{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(14,20,48,.72);color:#fff;padding:8px 12px;border-radius:8px;font-size:15px}
 .model-cap b{color:var(--gold);font-weight:600}
 .group+.group{margin-top:40px}
@@ -347,7 +353,7 @@ footer a:hover{color:#fff}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(10,20,50,.35);transition:transform .2s}
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:32px;height:32px}
-@media (prefers-reduced-motion:reduce){.wa-float,.btn,.channel,.stage .poster,.svc,.obras-grid img,.door,.door video,.door img{transition:none}}
+@media (prefers-reduced-motion:reduce){.wa-float,.btn,.channel,.stage .poster,.edif-model .pic,.svc,.obras-grid img,.door,.door video,.door img{transition:none}}
 </style>
 </head>
 <body data-view="home">
@@ -367,7 +373,7 @@ footer a:hover{color:#fff}
     </span>
   </a>
   <a class="door door-edif" href="#edificacoes">
-    <img src="portal-edif.jpg" alt="" width="880" height="1229">
+    <video id="portalVideoE" muted playsinline autoplay loop preload="auto" poster="portal-edif.jpg?v=2" aria-hidden="true"><source src="portal-edif.mp4" type="video/mp4"></video>
     <span class="door-body">
       <span class="door-title">Edificações</span>
       <span class="door-desc">Arquitetura, estrutura, instalações, 3D e design de interiores.</span>
@@ -525,8 +531,11 @@ footer a:hover{color:#fff}
 <section class="hero alt">
   <div class="hero-main">
     <div class="stage" id="stageE">
-      <img class="poster" src="casa-poster.jpg" alt="" aria-hidden="true">
-      <canvas id="casa" role="img" aria-label="Modelo 3D de uma casa de dois pavimentos que mostra, uma de cada vez, a arquitetura, a estrutura, as instalações elétricas, as instalações hidrossanitárias, a renderização e os interiores."></canvas>
+      <img class="poster" src="predio-poster.jpg" alt="" aria-hidden="true">
+      <video id="predio" muted playsinline loop preload="metadata" poster="predio-poster.jpg" aria-label="Vídeo da evolução de um edifício: fundações, estrutura, fachada, prédio pronto e o interior de um apartamento.">
+        <source src="predio-m.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="predio.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="wrap hero-copy">
       <div class="hero-text">
@@ -540,16 +549,15 @@ footer a:hover{color:#fff}
     </div>
     <div class="wrap player-wrap">
       <div class="player" id="playerE" hidden>
-        <div class="cap" aria-live="polite"><strong id="capTE">Arquitetônico</strong><span id="capDE"></span></div>
+        <div class="cap" aria-live="polite"><strong id="capTE">Fundações</strong><span id="capDE"></span></div>
         <div class="bar">
-          <button class="pp" id="ppE" type="button" aria-label="Pausar troca automática"><svg viewBox="0 0 24 24" fill="currentColor" id="ppIconE"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+          <button class="pp" id="ppE" type="button" aria-label="Pausar vídeo"><svg viewBox="0 0 24 24" fill="currentColor" id="ppIconE"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
           <ol class="chips" id="chipsE">
-            <li><button type="button" data-m="arq"><span class="fill"></span><span class="lbl">Arquitetura</span><span class="num" aria-hidden="true">1</span></button></li>
-            <li><button type="button" data-m="str"><span class="fill"></span><span class="lbl">Estrutura</span><span class="num" aria-hidden="true">2</span></button></li>
-            <li><button type="button" data-m="ele"><span class="fill"></span><span class="lbl">Elétrica</span><span class="num" aria-hidden="true">3</span></button></li>
-            <li><button type="button" data-m="hid"><span class="fill"></span><span class="lbl">Hidráulica</span><span class="num" aria-hidden="true">4</span></button></li>
-            <li><button type="button" data-m="r3d"><span class="fill"></span><span class="lbl">3D</span><span class="num" aria-hidden="true">5</span></button></li>
-            <li><button type="button" data-m="int"><span class="fill"></span><span class="lbl">Interiores</span><span class="num" aria-hidden="true">6</span></button></li>
+            <li><button type="button" data-s="0"><span class="fill"></span><span class="lbl">Fundações</span><span class="num" aria-hidden="true">1</span></button></li>
+            <li><button type="button" data-s="1"><span class="fill"></span><span class="lbl">Estrutura</span><span class="num" aria-hidden="true">2</span></button></li>
+            <li><button type="button" data-s="2"><span class="fill"></span><span class="lbl">Fachada</span><span class="num" aria-hidden="true">3</span></button></li>
+            <li><button type="button" data-s="3"><span class="fill"></span><span class="lbl">Edifício</span><span class="num" aria-hidden="true">4</span></button></li>
+            <li><button type="button" data-s="4"><span class="fill"></span><span class="lbl">Interiores</span><span class="num" aria-hidden="true">5</span></button></li>
           </ol>
         </div>
       </div>
@@ -568,8 +576,12 @@ footer a:hover{color:#fff}
 <section class="band services edif" id="edif-servicos">
   <div class="wrap edif-grid">
     <div class="edif-model" id="edifModel">
-      <img class="poster" src="casa2-poster.jpg" alt="" aria-hidden="true">
-      <canvas id="casa2" role="img" aria-label="Modelo 3D da casa que muda conforme o serviço em destaque na lista."></canvas>
+      <img class="pic on" data-p="arq" src="edif-arq.jpg" alt="" width="900" height="1000">
+      <img class="pic" data-p="str" src="edif-str.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="ins" src="edif-ins.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="r3d" src="edif-r3d.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="int" src="edif-int.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="ger" src="edif-ger.jpg" alt="" width="900" height="1000" loading="lazy">
       <p class="model-cap" id="modelCap" aria-live="polite"><b>Arquitetônico</b></p>
     </div>
     <div class="edif-list">
@@ -588,7 +600,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="group">
         <p class="group-title"><strong>Gerenciamento</strong><span>Para todo o Brasil</span></p>
-        <article class="svc" data-m="str"><h3>Gerenciamento de obras</h3><p>Orçamento, cronograma, medições e controle de custos.</p></article>
+        <article class="svc" data-m="ger"><h3>Gerenciamento de obras</h3><p>Orçamento, cronograma, medições e controle de custos.</p></article>
       </div>
     </div>
   </div>
@@ -780,7 +792,7 @@ nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove(
 /* vistas: portal (home), infraestrutura, edificações */
 const body=document.body,tabs=[...document.querySelectorAll('[role=tab]')];
 const panels={infra:document.getElementById('infraestrutura'),edif:document.getElementById('edificacoes')};
-const portalVideo=document.getElementById('portalVideo');
+const portalVideos=['portalVideo','portalVideoE'].map(id=>document.getElementById(id));
 const sel=document.getElementById('servico');let selTouched=false;sel.addEventListener('change',()=>selTouched=true);
 const navServ=document.getElementById('navServ');
 function show(v){
@@ -790,7 +802,7 @@ function show(v){
   navServ.href=v==='edif'?'#edif-servicos':'#infra-servicos';
   setWa(v);
   if(!selTouched)sel.value=v==='edif'?'Projeto arquitetônico':'Projeto de terraplenagem';
-  if(v==='home'){const r=portalVideo.play();if(r&&r.catch)r.catch(()=>{})}else portalVideo.pause();
+  portalVideos.forEach(pv=>{if(v==='home'){const r=pv.play();if(r&&r.catch)r.catch(()=>{})}else pv.pause()});
   document.dispatchEvent(new CustomEvent('aba',{detail:v}));
 }
 const ROOT={'':'home','#':'home','#inicio':'home','#infraestrutura':'infra','#edificacoes':'edif'};
@@ -829,20 +841,12 @@ form.addEventListener('submit',e=>{
 {
 const PAUSE='<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>',PLAY='<path d="M8 5v14l11-7z"/>';
 let infraOn=false,edifOn=false;
-function initInfra(){
-  if(infraOn)return;infraOn=true;
-  const TXT=[
-    ['Terreno natural','Encosta com mata nativa e limpeza da área.'],
-    ['Terraplenagem e contenções','Corte, aterro e cortina atirantada.'],
-    ['Drenagem','Tubos, caixas e canaletas antes do pavimento.'],
-    ['Edificação','Galpão metálico e prédio em concreto.'],
-    ['Pavimentação','Asfalto nas vias com vibroacabadora e rolos.'],
-    ['Obra concluída','Vias pavimentadas, taludes gramados e paisagismo.']
-  ];
-  const SEG=[0,3.965,7.93,15.86,23.79,31.72,43.58];
-  const v=document.getElementById('obra'),player=document.getElementById('player');
-  const chips=[...document.querySelectorAll('#chips button')],capT=document.getElementById('capT'),capD=document.getElementById('capD');
-  const pp=document.getElementById('pp'),ppIcon=document.getElementById('ppIcon');
+/* vídeo do topo com etapas: o botão da etapa segura o trecho enquanto o mouse está sobre ele */
+function heroVideo(o){
+  const $=id=>document.getElementById(id);
+  const v=$(o.video),player=$(o.player),stage=$(o.stage),TXT=o.TXT,SEG=o.SEG;
+  const chips=[...document.querySelectorAll('#'+o.chips+' button')],capT=$(o.capT),capD=$(o.capD);
+  const pp=$(o.pp),ppIcon=$(o.ppIcon);
   const canHover=matchMedia('(hover: hover)').matches;
   let cur=-1,hold=null,userPaused=false,tt=0;
   v.preload='auto';
@@ -868,54 +872,52 @@ function initInfra(){
   pp.addEventListener('click',()=>{userPaused=!v.paused;userPaused?v.pause():play()});
   v.addEventListener('play',()=>setPP(true));v.addEventListener('pause',()=>setPP(false));
   new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!userPaused)play()}else v.pause()},{threshold:.15}).observe(v);
-  const ready=()=>document.getElementById('stage').classList.add('ready');
+  const ready=()=>stage.classList.add('ready');
   if(v.readyState>=2)ready();else v.addEventListener('loadeddata',ready,{once:true});
   player.hidden=false;play();
 }
-async function initEdif(){
+function initInfra(){
+  if(infraOn)return;infraOn=true;
+  heroVideo({video:'obra',player:'player',stage:'stage',chips:'chips',capT:'capT',capD:'capD',pp:'pp',ppIcon:'ppIcon',
+    SEG:[0,3.965,7.93,15.86,23.79,31.72,43.58],
+    TXT:[
+      ['Terreno natural','Encosta com mata nativa e limpeza da área.'],
+      ['Terraplenagem e contenções','Corte, aterro e cortina atirantada.'],
+      ['Drenagem','Tubos, caixas e canaletas antes do pavimento.'],
+      ['Edificação','Galpão metálico e prédio em concreto.'],
+      ['Pavimentação','Asfalto nas vias com vibroacabadora e rolos.'],
+      ['Obra concluída','Vias pavimentadas, taludes gramados e paisagismo.']
+    ]});
+}
+function initEdif(){
   if(edifOn)return;edifOn=true;
-  let houseScene;
-  try{({houseScene}=await import('./cena-real.js?v=6'))}catch(e){return}
-  const TXT={arq:['Arquitetônico','Layout, fachadas e projeto legal.'],str:['Estrutural','Fundações, pilares, vigas e lajes.'],ele:['Elétrico','Circuitos, quadros e iluminação.'],hid:['Hidrossanitário','Água, esgoto e águas pluviais.'],r3d:['3D e renderização','Imagens realistas do projeto.'],int:['Design de interiores','Marcenaria, iluminação e acabamentos.']};
+  heroVideo({video:'predio',player:'playerE',stage:'stageE',chips:'chipsE',capT:'capTE',capD:'capDE',pp:'ppE',ppIcon:'ppIconE',
+    SEG:[0,7.73,15.26,22.79,30.12,35.7],
+    TXT:[
+      ['Fundações','Projeto de contenções, estacas e blocos.'],
+      ['Estrutura','Pilares, vigas e lajes em concreto armado.'],
+      ['Fachada e instalações','Vedações, esquadrias, elétrica e hidráulica.'],
+      ['Edifício pronto','Arquitetura, cobertura e paisagismo compatibilizados.'],
+      ['Interiores','Design de interiores, iluminação e marcenaria.']
+    ]});
+  /* serviços: a foto ao lado acompanha o serviço em destaque */
   const canHover=matchMedia('(hover: hover)').matches;
-  /* troca automática; para numa disciplina só enquanto o mouse está sobre o texto dela */
-  function cycler(els,show,box){
-    let i=0,hold=null,timer=0,tt=0,paused=false,vis=false;
-    const go=k=>{i=k;show(k,hold===null&&!paused)};
-    const start=()=>{clearInterval(timer);if(vis&&!paused)timer=setInterval(()=>{if(hold===null)go((i+1)%els.length)},3900)};
-    els.forEach((el,k)=>{
-      el.addEventListener('mouseenter',()=>{hold=k;go(k)});
-      el.addEventListener('mouseleave',()=>{if(hold===k){hold=null;go(k);start()}});
-      el.addEventListener('focusin',()=>{hold=k;go(k)});
-      el.addEventListener('focusout',()=>{hold=null;start()});
-      el.addEventListener('click',()=>{if(canHover)return;hold=k;go(k);clearTimeout(tt);tt=setTimeout(()=>{hold=null;start()},6000)});
-    });
-    new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?start():clearInterval(timer)},{threshold:.2}).observe(box);
-    go(0);
-    return {toggle(){paused=!paused;paused?clearInterval(timer):start();go(i);return !paused}};
-  }
-  const stage=document.getElementById('stageE'),player=document.getElementById('playerE');
-  const chips=[...document.querySelectorAll('#chipsE button')],capT=document.getElementById('capTE'),capD=document.getElementById('capDE');
-  const pp=document.getElementById('ppE'),ppIcon=document.getElementById('ppIconE');
-  let hs=null,fillTok=0;
-  try{hs=houseScene({canvas:document.getElementById('casa'),host:stage,shift:.2,onReady:()=>stage.classList.add('ready')})}catch(e){hs=null}
-  if(hs){
-    player.hidden=false;
-    const c1=cycler(chips,(k,anim)=>{
-      const m=chips[k].dataset.m;
-      chips.forEach((c,j)=>{const f=c.querySelector('.fill');f.style.transition='none';f.style.width=j<k?'100%':'0';c.classList.toggle('done',j<k);if(j===k)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current')});
-      const f=chips[k].querySelector('.fill');
-      const tok=++fillTok;if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(tok!==fillTok)return;f.style.transition='width 3.9s linear';f.style.width='100%'}));else f.style.width='100%';
-      capT.textContent=TXT[m][0];capD.textContent=TXT[m][1];hs.setMode(m);
-    },stage);
-    pp.addEventListener('click',()=>{const on=c1.toggle();ppIcon.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Pausar troca automática':'Retomar troca automática')});
-  }
   const box=document.getElementById('edifModel'),capM=document.getElementById('modelCap');
-  let h2=null;
-  try{h2=houseScene({canvas:document.getElementById('casa2'),host:box,onReady:()=>box.classList.add('ready')})}catch(e){h2=null}
-  if(!h2)return;
+  const pics=[...box.querySelectorAll('.pic')];
+  const PIC={arq:'arq',str:'str',ele:'ins',hid:'ins',r3d:'r3d',int:'int',ger:'ger'};
   const svcs=[...document.querySelectorAll('#edif-servicos .svc[data-m]')];
-  cycler(svcs,k=>{const el=svcs[k];svcs.forEach(s=>s.classList.toggle('on',s===el));h2.setMode(el.dataset.m);capM.innerHTML='';const b=document.createElement('b');b.textContent=el.querySelector('h3').textContent;capM.append(b)},box);
+  let i=0,hold=null,timer=0,tt=0,vis=false;
+  const go=k=>{i=k;const el=svcs[k],p=PIC[el.dataset.m];svcs.forEach(s=>s.classList.toggle('on',s===el));pics.forEach(im=>im.classList.toggle('on',im.dataset.p===p));capM.innerHTML='';const b=document.createElement('b');b.textContent=el.querySelector('h3').textContent;capM.append(b)};
+  const start=()=>{clearInterval(timer);if(vis)timer=setInterval(()=>{if(hold===null)go((i+1)%svcs.length)},3900)};
+  svcs.forEach((el,k)=>{
+    el.addEventListener('mouseenter',()=>{hold=k;go(k)});
+    el.addEventListener('mouseleave',()=>{if(hold===k){hold=null;start()}});
+    el.addEventListener('focusin',()=>{hold=k;go(k)});
+    el.addEventListener('focusout',()=>{hold=null;start()});
+    el.addEventListener('click',()=>{if(canHover)return;hold=k;go(k);clearTimeout(tt);tt=setTimeout(()=>{hold=null;start()},6000)});
+  });
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?start():clearInterval(timer)},{threshold:.2}).observe(box);
+  go(0);
 }
 const run=k=>{if(k==='edif')initEdif();else if(k==='infra')initInfra()};
 run(document.body.dataset.view);
