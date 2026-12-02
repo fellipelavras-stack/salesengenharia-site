@@ -927,16 +927,23 @@ function initEdif(){
   const svcs=[...document.querySelectorAll('#edif-servicos .svc[data-m]')];
   let i=0,hold=null,timer=0,tt=0,vis=false;
   const go=k=>{i=k;const el=svcs[k],p=PIC[el.dataset.m];svcs.forEach(s=>s.classList.toggle('on',s===el));pics.forEach(im=>im.classList.toggle('on',im.dataset.p===p));capM.innerHTML='';const b=document.createElement('b');b.textContent=el.querySelector('h3').textContent;capM.append(b)};
-  const start=()=>{clearInterval(timer);if(vis)timer=setInterval(()=>{if(hold===null)go((i+1)%svcs.length)},3900)};
+  /* no celular (layout empilhado) a foto segue a rolagem: troca quando o título do serviço chega na base da foto */
+  const mob=matchMedia('(max-width:900px)');
+  const start=()=>{clearInterval(timer);if(vis&&!mob.matches)timer=setInterval(()=>{if(hold===null)go((i+1)%svcs.length)},3900)};
   svcs.forEach((el,k)=>{
     el.addEventListener('mouseenter',()=>{hold=k;go(k)});
     el.addEventListener('mouseleave',()=>{if(hold===k){hold=null;start()}});
     el.addEventListener('focusin',()=>{hold=k;go(k)});
     el.addEventListener('focusout',()=>{hold=null;start()});
-    el.addEventListener('click',()=>{if(canHover)return;hold=k;go(k);clearTimeout(tt);tt=setTimeout(()=>{hold=null;start()},6000)});
+    el.addEventListener('click',()=>{if(canHover||mob.matches)return;hold=k;go(k);clearTimeout(tt);tt=setTimeout(()=>{hold=null;start()},6000)});
   });
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?start():clearInterval(timer)},{threshold:.2}).observe(box);
-  go(0);
+  let raf=0;
+  const sync=()=>{raf=0;if(!mob.matches||document.body.dataset.view!=='edif')return;const line=box.getBoundingClientRect().bottom+2;let k=0;svcs.forEach((el,j)=>{if(el.querySelector('h3').getBoundingClientRect().top<=line)k=j});if(k!==i)go(k)};
+  const onScroll=()=>{if(!raf)raf=requestAnimationFrame(sync)};
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+  mob.addEventListener('change',()=>{if(mob.matches){clearInterval(timer);sync()}else start()});
+  go(0);sync();
 }
 const run=k=>{if(k==='edif')initEdif();else if(k==='infra')initInfra()};
 run(document.body.dataset.view);
