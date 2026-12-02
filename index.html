@@ -18,9 +18,8 @@
 <meta property="og:image" content="https://salesengenharia.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/":"./addons/"}}</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Sales Engenharia","url":"https://salesengenharia.com/","logo":"https://salesengenharia.com/icone.svg","image":"https://salesengenharia.com/og.jpg","telephone":"+55 47 99252-4497","email":"contato@salesengenharia.com","address":{"@type":"PostalAddress","addressRegion":"SC","addressCountry":"BR"},"areaServed":[{"@type":"Country","name":"Brasil"}],"description":"Infraestrutura e edificações: projetos e gerenciamento para todo o Brasil, execução de obras de infraestrutura no Sul e design de interiores.","knowsAbout":["Terraplenagem","Contenções","Drenagem pluvial","Pavimentação","Geotecnia","Loteamentos","Projeto arquitetônico","Projeto estrutural","Projeto elétrico","Projeto hidrossanitário","Modelagem 3D e renderização","Design de interiores","Gerenciamento de obras"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Sales Engenharia","url":"https://salesengenharia.com/","logo":"https://salesengenharia.com/icone.svg","image":"https://salesengenharia.com/og.jpg","telephone":"+55 47 99252-4497","email":"contato@salesengenharia.com","address":{"@type":"PostalAddress","addressLocality":"Navegantes","addressRegion":"SC","addressCountry":"BR"},"sameAs":["https://www.instagram.com/salesengsc/"],"areaServed":[{"@type":"Country","name":"Brasil"}],"description":"Infraestrutura e edificações: projetos e gerenciamento para todo o Brasil, execução de obras de infraestrutura no Sul e design de interiores.","knowsAbout":["Terraplenagem","Contenções","Drenagem pluvial","Pavimentação","Geotecnia","Loteamentos","Projeto arquitetônico","Projeto estrutural","Projeto elétrico","Projeto hidrossanitário","Modelagem 3D e renderização","Design de interiores","Gerenciamento de obras"]}
 </script>
 <style>
 /*
@@ -206,6 +205,9 @@ body[data-view=edif] [data-only=infra]{display:none}
 
 .lot{margin-top:64px;background:var(--navy);color:#fff;border-radius:18px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:28px clamp(28px,4vw,56px)}
 .lot h3{font-size:clamp(24px,2.3vw,32px);line-height:1.1}
+.lot{scroll-margin-top:150px}
+.lot-more{display:none}
+@media (max-width:700px){.lot:not(.open) .lot-body{max-height:380px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}.lot-more{display:inline-flex;align-items:center;justify-self:start;min-height:46px;padding:10px 18px;border:1.5px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold);font:inherit;font-weight:600;font-size:15px;cursor:pointer}}
 .lot-intro{display:grid;gap:14px;align-content:start}
 .lot-intro p{color:rgba(255,255,255,.75);font-size:16px}
 .lot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;counter-reset:lot}
@@ -241,13 +243,9 @@ body[data-view=edif] [data-only=infra]{display:none}
 .logos li:nth-child(6n){border-right:0}
 .logos img{height:var(--h);width:auto;max-width:100%;object-fit:contain;opacity:.88;transition:opacity .3s}
 .logos li:hover img{opacity:1}
-.also{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:baseline;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);overflow:hidden}
-.also>p{font-size:15px;color:var(--muted);white-space:nowrap}
-.also-list{overflow:hidden}
-.clients{list-style:none;margin:0 0 0 -1.56em;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;font-variation-settings:"wdth" 108;font-weight:500;font-size:clamp(16px,1.4vw,19px);line-height:1.45;color:var(--navy)}
-.clients li::before{content:"";display:inline-block;width:.32em;height:.32em;margin:0 .62em;background:var(--gold);transform:rotate(45deg) translateY(-.22em)}
+.also-more{margin:30px 0 0;font-size:clamp(16px,1.4vw,19px);font-weight:500;font-variation-settings:"wdth" 108;color:var(--navy)}
 @media (max-width:1020px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}.logos li:nth-child(6n){border-right:1px solid var(--line)}.logos li:nth-child(3n){border-right:0}}
-@media (max-width:560px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos li:nth-child(3n){border-right:1px solid var(--line)}.logos li:nth-child(2n){border-right:0}.logos li{height:96px}.logos img{height:calc(var(--h) * .82)}.also{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.logos li{height:84px;padding:8px}.logos img{height:calc(var(--h) * .62)}}
 
 /* edificações */
 .services.edif{background:var(--mist)}
@@ -355,6 +353,7 @@ footer a:hover{color:#fff}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(10,20,50,.35);transition:transform .2s}
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:32px;height:32px}
+@media (max-width:900px){.wa-float{right:14px;bottom:14px;width:54px;height:54px;transition:transform .25s,opacity .25s}.wa-float svg{width:28px;height:28px}.wa-float.off{opacity:0;transform:scale(.6);pointer-events:none}}
 @media (prefers-reduced-motion:reduce){.wa-float,.btn,.channel,.stage .poster,.edif-model .pic,.svc,.obras-grid img,.door,.door video,.door img{transition:none}}
 </style>
 </head>
@@ -367,7 +366,7 @@ footer a:hover{color:#fff}
   <h1 class="sr">Sales Engenharia: infraestrutura e edificações</h1>
   <div class="portal-top"><img src="logo-claro.svg" alt="Sales Engenharia" width="172" height="58"></div>
   <a class="door door-infra" href="#infraestrutura">
-    <video id="portalVideo" muted playsinline preload="auto" poster="portal-infra.jpg?v=4" aria-hidden="true"><source src="portal-infra.mp4?v=4" type="video/mp4"></video>
+    <video id="portalVideo" muted playsinline preload="none" poster="portal-infra.jpg?v=4" aria-hidden="true"><source src="portal-infra-m.mp4?v=1" type="video/mp4" media="(max-width: 700px)"><source src="portal-infra.mp4?v=4" type="video/mp4"></video>
     <span class="door-body">
       <span class="door-title">Infraestrutura</span>
       <span class="door-desc">Terraplenagem, contenções, drenagem, pavimentação e loteamentos.</span>
@@ -375,7 +374,7 @@ footer a:hover{color:#fff}
     </span>
   </a>
   <a class="door door-edif" href="#edificacoes">
-    <video id="portalVideoE" muted playsinline preload="auto" poster="portal-edif.jpg?v=4" aria-hidden="true"><source src="portal-edif.mp4?v=4" type="video/mp4"></video>
+    <video id="portalVideoE" muted playsinline preload="none" poster="portal-edif.jpg?v=4" aria-hidden="true"><source src="portal-edif-m.mp4?v=1" type="video/mp4" media="(max-width: 700px)"><source src="portal-edif.mp4?v=4" type="video/mp4"></video>
     <span class="door-body">
       <span class="door-title">Edificações</span>
       <span class="door-desc">Arquitetura, estrutura, instalações, 3D e design de interiores.</span>
@@ -413,7 +412,7 @@ footer a:hover{color:#fff}
   <div class="hero-main">
     <div class="stage" id="stage">
       <img class="poster" src="hero-poster.jpg?v=3" alt="" aria-hidden="true">
-      <video id="obra" muted playsinline loop preload="metadata" poster="hero-poster.jpg?v=3" aria-label="Vídeo da evolução de uma obra de infraestrutura: terreno natural, terraplenagem com contenções, drenagem, construção do galpão e do prédio, pavimentação e obra concluída.">
+      <video id="obra" muted playsinline loop preload="none" poster="hero-poster.jpg?v=3" aria-label="Vídeo da evolução de uma obra de infraestrutura: terreno natural, terraplenagem com contenções, drenagem, construção do galpão e do prédio, pavimentação e obra concluída.">
         <source src="obra-m.mp4?v=4" type="video/mp4" media="(max-width: 700px)">
         <source src="obra.mp4?v=4" type="video/mp4">
       </video>
@@ -482,7 +481,7 @@ footer a:hover{color:#fff}
         <h3>Loteamento completo, do projeto à obra</h3>
         <p>Projetos feitos ou coordenados por nós, compatibilizados entre si, e execução das obras no Sul do Brasil.</p>
       </div>
-      <ol class="lot-list">
+      <ol class="lot-list lot-body" id="lotInfra">
         <li>Levantamento planialtimétrico cadastral</li>
         <li>Sondagens e estudo geotécnico</li>
         <li>Estudo de viabilidade</li>
@@ -504,6 +503,7 @@ footer a:hover{color:#fff}
         <li>Orçamento e cronograma de obras</li>
         <li>Execução de todos os serviços</li>
       </ol>
+      <button class="lot-more" type="button" aria-expanded="false" aria-controls="lotInfra">Ver a lista completa (20 itens)</button>
     </div>
   </div>
 </section>
@@ -535,7 +535,7 @@ footer a:hover{color:#fff}
   <div class="hero-main">
     <div class="stage" id="stageE">
       <img class="poster" src="predio-poster.jpg?v=2" alt="" aria-hidden="true">
-      <video id="predio" muted playsinline loop preload="metadata" poster="predio-poster.jpg?v=2" aria-label="Vídeo da evolução de um edifício: fundações, estrutura, fachada, prédio pronto e o interior de um apartamento.">
+      <video id="predio" muted playsinline loop preload="none" poster="predio-poster.jpg?v=2" aria-label="Vídeo da evolução de um edifício: fundações, estrutura, fachada, prédio pronto e o interior de um apartamento.">
         <source src="predio-m.mp4?v=2" type="video/mp4" media="(max-width: 700px)">
         <source src="predio.mp4?v=2" type="video/mp4">
       </video>
@@ -585,7 +585,7 @@ footer a:hover{color:#fff}
       <img class="pic" data-p="ele" src="edif-ele.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="hid" src="edif-hid.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="inc" src="edif-inc.jpg" alt="" width="900" height="1000" loading="lazy">
-      <img class="pic" data-p="r3d" src="edif-r3d.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="r3d" src="edif-r3d.jpg?v=2" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="int" src="edif-int.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="ger" src="edif-ger.jpg?v=2" alt="" width="900" height="1000" loading="lazy">
       <p class="model-cap" id="modelCap" aria-live="polite"><b>Arquitetônico</b></p>
@@ -617,7 +617,7 @@ footer a:hover{color:#fff}
         <h3>Todos os projetos de uma edificação</h3>
         <p>Casas, prédios, lojas e galpões. Projetos feitos ou coordenados por nós e compatibilizados entre si.</p>
       </div>
-      <div class="proj-groups">
+      <div class="proj-groups lot-body" id="lotEdif">
         <div class="pcol">
         <div class="pg"><h4>Arquitetura</h4><ol class="lot-list"><li>Levantamento topográfico e cadastral</li><li>Estudo de viabilidade</li><li>Estudo preliminar e anteprojeto</li><li>Projeto legal para aprovação na prefeitura</li><li>Projeto executivo de arquitetura</li><li>Projeto de reforma e ampliação</li><li>Projeto de acessibilidade</li><li>Regularização e as built</li></ol></div>
         <div class="pg"><h4>Estrutura</h4><ol class="lot-list"><li>Sondagem e estudo geotécnico</li><li>Projeto de fundações</li><li>Projeto estrutural em concreto armado</li><li>Projeto de estrutura metálica</li><li>Projeto de alvenaria estrutural</li><li>Projeto de contenções</li><li>Projeto de impermeabilização</li></ol></div>
@@ -630,6 +630,7 @@ footer a:hover{color:#fff}
         <div class="pg"><h4>Compatibilização e gestão</h4><ol class="lot-list"><li>Modelagem BIM e compatibilização</li><li>Memorial descritivo e especificações</li><li>Orçamento e cronograma de obras</li><li>Gerenciamento de obras</li></ol></div>
         </div>
       </div>
+      <button class="lot-more" type="button" aria-expanded="false" aria-controls="lotEdif">Ver a lista completa (34 projetos)</button>
     </div>
   </div>
 </section>
@@ -668,7 +669,7 @@ footer a:hover{color:#fff}
       <li><img src="logos/proaco.png" alt="Proaço" width="170" height="28" style="--h:28px" loading="lazy"></li>
       <li><img src="logos/glaffitte.png" alt="G. Laffitte" width="93" height="56" style="--h:56px" loading="lazy"></li>
     </ul>
-    <div class="also"><p>E também</p><div class="also-list"><ul class="clients"><li>Andrade Cruz Participações</li><li>Aristimóveis</li><li>Artefatos Santa Terezinha</li><li>Atrium Empreendimentos</li><li>Binhotti Terraplenagem</li><li>Brehm Incorporação</li><li>Carelli Propriedades</li><li>Construtora Fórmula</li><li>Fastmind Incorporadora</li><li>Furacão</li><li>Goedert</li><li>IAT Empreendimentos</li><li>Incorpore Participações</li><li>JL Mineração</li><li>João Pedro da Rocha</li><li>Jukoski &amp; Jukoski</li><li>Kairos Log</li><li>LMJ Investimentos</li><li>LP2 Participações</li><li>LPC Multiqualitá</li><li>M&amp;A Incorporadora</li><li>Marcílio Incorporadora</li><li>Marquett Construtora</li><li>N.A. Participações</li><li>Pandini Empreendimentos</li><li>PASS-E</li><li>Peropa</li><li>Prime 3</li><li>R7</li><li>Rocabella</li><li>Rodoposto</li><li>Rodotac</li><li>Rogério Philippi</li><li>Sassi Empreendimentos</li><li>SCF Participações</li><li>Sheds</li><li>Terraplenagem Kohler</li><li>Tublocos</li><li>Vidal Empreendimentos</li><li>Ying Administração de Bens</li></ul></div></div>
+    <p class="also-more">E muitas outras empresas.</p>
   </div>
 </section>
 
@@ -729,6 +730,7 @@ footer a:hover{color:#fff}
       <div class="channels">
         <a class="channel" data-wa href="https://wa.me/5547992524497"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span><small>WhatsApp</small><strong>(47) 99252-4497</strong></span></a>
         <a class="channel" href="mailto:contato@salesengenharia.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>E-mail</small><strong>contato@salesengenharia.com</strong></span></a>
+        <a class="channel" href="https://www.instagram.com/salesengsc/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><small>Instagram</small><strong>@salesengsc</strong></span></a>
       </div>
     </div>
     <form id="form" novalidate>
@@ -777,6 +779,7 @@ footer a:hover{color:#fff}
       <a href="#inicio">Início</a><a href="#infraestrutura">Infraestrutura</a><a href="#edificacoes">Edificações</a>
       <a data-wa href="https://wa.me/5547992524497">(47) 99252-4497</a>
       <a href="mailto:contato@salesengenharia.com">contato@salesengenharia.com</a>
+      <a href="https://www.instagram.com/salesengsc/" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <p>© <span id="ano">2026</span> Sales Engenharia</p>
   </div>
@@ -804,7 +807,7 @@ const portalVideos=['portalVideo','portalVideoE'].map(id=>document.getElementByI
 let portalOn=false;
 const pvReady=()=>portalVideos.every(x=>x.readyState>=3);
 const pvPlay=()=>portalVideos.forEach(x=>{const r=x.play();if(r&&r.catch)r.catch(()=>{})});
-function portalPlay(){portalOn=true;if(pvReady())pvPlay()}
+function portalPlay(){portalOn=true;portalVideos.forEach(x=>{if(x.preload!=='auto'){x.preload='auto';x.load()}});if(pvReady())pvPlay()}
 function portalStop(){portalOn=false;portalVideos.forEach(x=>x.pause())}
 portalVideos.forEach(x=>{
   x.loop=false;
@@ -852,8 +855,13 @@ form.addEventListener('submit',e=>{
   sent.hidden=false;sent.textContent='';
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir a conversa no WhatsApp';
   sent.append('Mensagem pronta. Se o WhatsApp não abriu, toque aqui: ',a);
-  try{const w=window.open(url,'_blank','noopener');if(!w)location.href=url}catch(err){}
+  document.dispatchEvent(new CustomEvent('formulario'));
+  try{const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(e2){}}else location.href=url}catch(err){location.href=url}
 });
+/* listas longas recolhidas no celular */
+document.querySelectorAll('.lot-more').forEach(b=>{const lot=b.closest('.lot'),txt=b.textContent;b.addEventListener('click',()=>{const o=lot.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Mostrar menos':txt;if(!o)lot.scrollIntoView({block:'start'})})});
+/* botão flutuante do WhatsApp some no celular onde a página já mostra os botões de contato */
+{const waF=document.querySelector('.wa-float'),mq=matchMedia('(max-width:900px)'),vis=new Set();const upd=()=>waF.classList.toggle('off',mq.matches&&vis.size>0);const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});document.querySelectorAll('#contato,footer,.hero .ctas').forEach(el=>io.observe(el));mq.addEventListener('change',upd)}
 }
 </script>
 <script type="module">
@@ -900,7 +908,7 @@ function initInfra(){
   heroVideo({video:'obra',player:'player',stage:'stage',chips:'chips',capT:'capT',capD:'capD',pp:'pp',ppIcon:'ppIcon',
     SEG:[0,3.965,7.93,11.895,15.86,19.825,26.2],
     TXT:[
-      ['Terreno natural','Encosta com mata nativa e limpeza da área.'],
+      ['Terreno natural','Supressão vegetal, limpeza e preparo do terreno.'],
       ['Terraplenagem e contenções','Corte, aterro e cortina atirantada.'],
       ['Drenagem','Tubos, caixas e canaletas antes do pavimento.'],
       ['Edificação','Galpão metálico e prédio em concreto.'],
@@ -949,6 +957,44 @@ const run=k=>{if(k==='edif')initEdif();else if(k==='infra')initInfra()};
 run(document.body.dataset.view);
 document.addEventListener('aba',e=>run(e.detail));
 }
+</script>
+<script>
+/* estatísticas: contadores anônimos por semana, sem cookies e sem dados pessoais.
+   Para não contar as próprias visitas, abra uma vez salesengenharia.com/?nao-contar em cada aparelho. */
+(()=>{
+  const HOST='salesengenharia.com',API='https://abacus.jasoncameron.dev/hit/salesengenharia.com/';
+  if(location.hostname!==HOST||navigator.webdriver)return;
+  const st=(o,k,v)=>{try{return v===undefined?o.getItem(k):o.setItem(k,v)}catch(e){return null}};
+  const L=(k,v)=>st(localStorage,k,v),S=(k,v)=>st(sessionStorage,k,v);
+  if(/[?&]nao-contar\b/.test(location.search))L('se_nc','1');
+  if(L('se_nc'))return;
+  const d0=new Date(),d=new Date(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate()));
+  d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+  const y=d.getUTCFullYear(),wk=y+'w'+String(Math.ceil(((d-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0');
+  const hit=k=>{try{fetch(API+wk+'-'+k,{mode:'cors',credentials:'omit',keepalive:true}).catch(()=>{})}catch(e){}};
+  const once=k=>{if(!S('se_'+k)){S('se_'+k,'1');hit(k)}};
+  const view=()=>document.body.dataset.view||'home';
+  if(!S('se_v')){
+    S('se_v','1');hit('visitas');
+    if(!L('se_seen')){L('se_seen','1');hit('novos')}
+    hit(matchMedia('(max-width:900px)').matches?'celular':'computador');
+    const q=new URLSearchParams(location.search);let h='';
+    try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+    const src=((q.get('utm_source')||'')+' '+h).toLowerCase();
+    const o=/google/.test(src)?'google':/instagram|\big\b/.test(src)?'instagram':/linkedin|lnkd/.test(src)?'linkedin':/facebook|fb\.|\bfb\b/.test(src)?'facebook':/whatsapp|wa\.me/.test(src)?'whatsapp':/bing|yahoo|duckduckgo|ecosia|yandex|brave/.test(src)?'outras-buscas':(h&&h!==HOST)?'outros-sites':'direto';
+    hit('origem-'+o);hit('entrada-'+view());
+  }
+  const area=()=>once('area-'+view());area();
+  addEventListener('hashchange',()=>setTimeout(area,60));
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const u=a.href||'';
+    if(a.hasAttribute('data-wa')||/wa\.me\//.test(u))hit('whatsapp-'+view());
+    else if(u.startsWith('mailto:'))hit('email');
+    else if(/instagram\.com/.test(u))hit('instagram');
+    else if(/linkedin\.com/.test(u))hit('linkedin');},true);
+  document.addEventListener('formulario',()=>hit('formulario-'+view()));
+  const c=document.getElementById('contato');
+  if(c&&'IntersectionObserver' in window)new IntersectionObserver((es,ob)=>{if(es.some(x=>x.isIntersecting)){once('viu-contato');ob.disconnect()}},{threshold:.3}).observe(c);
+})();
 </script>
 </body>
 </html>
