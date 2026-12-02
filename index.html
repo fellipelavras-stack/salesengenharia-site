@@ -366,7 +366,7 @@ footer a:hover{color:#fff}
   <h1 class="sr">Sales Engenharia: infraestrutura e edificações</h1>
   <div class="portal-top"><img src="logo-claro.svg" alt="Sales Engenharia" width="172" height="58"></div>
   <a class="door door-infra" href="#infraestrutura">
-    <video id="portalVideo" muted playsinline autoplay loop preload="auto" poster="portal-infra.jpg?v=4" aria-hidden="true"><source src="portal-infra.mp4?v=4" type="video/mp4"></video>
+    <video id="portalVideo" muted playsinline preload="auto" poster="portal-infra.jpg?v=4" aria-hidden="true"><source src="portal-infra.mp4?v=4" type="video/mp4"></video>
     <span class="door-body">
       <span class="door-title">Infraestrutura</span>
       <span class="door-desc">Terraplenagem, contenções, drenagem, pavimentação e loteamentos.</span>
@@ -374,7 +374,7 @@ footer a:hover{color:#fff}
     </span>
   </a>
   <a class="door door-edif" href="#edificacoes">
-    <video id="portalVideoE" muted playsinline autoplay loop preload="auto" poster="portal-edif.jpg?v=3" aria-hidden="true"><source src="portal-edif.mp4?v=3" type="video/mp4"></video>
+    <video id="portalVideoE" muted playsinline preload="auto" poster="portal-edif.jpg?v=4" aria-hidden="true"><source src="portal-edif.mp4?v=4" type="video/mp4"></video>
     <span class="door-body">
       <span class="door-title">Edificações</span>
       <span class="door-desc">Arquitetura, estrutura, instalações, 3D e design de interiores.</span>
@@ -797,6 +797,18 @@ nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove(
 const body=document.body,tabs=[...document.querySelectorAll('[role=tab]')];
 const panels={infra:document.getElementById('infraestrutura'),edif:document.getElementById('edificacoes')};
 const portalVideos=['portalVideo','portalVideoE'].map(id=>document.getElementById(id));
+/* as duas portas tocam juntas: começam no mesmo quadro e recomeçam só quando as duas terminam */
+let portalOn=false;
+const pvReady=()=>portalVideos.every(x=>x.readyState>=3);
+const pvPlay=()=>portalVideos.forEach(x=>{const r=x.play();if(r&&r.catch)r.catch(()=>{})});
+function portalPlay(){portalOn=true;if(pvReady())pvPlay()}
+function portalStop(){portalOn=false;portalVideos.forEach(x=>x.pause())}
+portalVideos.forEach(x=>{
+  x.loop=false;
+  x.addEventListener('canplay',()=>{if(portalOn&&pvReady()&&portalVideos.every(y=>y.paused)){portalVideos.forEach(y=>{y.currentTime=0});pvPlay()}});
+  x.addEventListener('ended',()=>{if(portalVideos.every(y=>y.ended)){portalVideos.forEach(y=>{y.currentTime=0});if(portalOn)pvPlay()}});
+});
+portalVideos[0].addEventListener('timeupdate',()=>{const [a,b]=portalVideos;if(!a.paused&&!b.paused&&Math.abs(a.currentTime-b.currentTime)>.25)b.currentTime=a.currentTime});
 const sel=document.getElementById('servico');let selTouched=false;sel.addEventListener('change',()=>selTouched=true);
 const navServ=document.getElementById('navServ');
 function show(v){
@@ -806,7 +818,7 @@ function show(v){
   navServ.href=v==='edif'?'#edif-servicos':'#infra-servicos';
   setWa(v);
   if(!selTouched)sel.value=v==='edif'?'Projeto arquitetônico':'Projeto de terraplenagem';
-  portalVideos.forEach(pv=>{if(v==='home'){const r=pv.play();if(r&&r.catch)r.catch(()=>{})}else pv.pause()});
+  if(v==='home')portalPlay();else portalStop();
   document.dispatchEvent(new CustomEvent('aba',{detail:v}));
 }
 const ROOT={'':'home','#':'home','#inicio':'home','#infraestrutura':'infra','#edificacoes':'edif'};
