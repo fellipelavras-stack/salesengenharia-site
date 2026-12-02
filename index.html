@@ -171,8 +171,8 @@ body[data-view=edif] [data-only=infra]{display:none}
 .chips button:hover{color:#fff}
 .chips .num{display:none}
 .creds-band{position:relative;z-index:2;background:rgba(14,20,48,.6);border-top:1px solid rgba(255,255,255,.08)}
-.creds{list-style:none;margin:0 auto;padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.74)}
-.creds b{display:block;color:var(--gold);font-weight:600;font-size:clamp(17px,1.6vw,22px);font-variation-settings:var(--wide);margin-bottom:2px}
+.creds{list-style:none;margin:0 auto;padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:repeat(5,minmax(min-content,1fr));gap:14px 24px;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.74)}
+.creds b{display:block;white-space:nowrap;color:var(--gold);font-weight:600;font-size:clamp(16px,1.5vw,20px);font-variation-settings:var(--wide);margin-bottom:2px}
 @media (max-width:900px){
   .hero-main{min-height:0}
   .hero-main::before{display:none}
@@ -181,6 +181,7 @@ body[data-view=edif] [data-only=infra]{display:none}
   .hero-copy{order:1;padding-bottom:8px}
   .player-wrap{order:3;padding-top:4px}
   .creds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .creds li:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (max-width:560px){
   .chips .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -446,8 +447,9 @@ footer a:hover{color:#fff}
   </div>
   <div class="creds-band">
     <ul class="wrap creds">
-      <li><b>650 mil m³</b>de terraplenagem e aterro executados</li>
-      <li><b>100 mil m²</b>de pavimentação executada</li>
+      <li><b>2 milhões de m³</b>de terraplenagem e aterro executados</li>
+      <li><b>45 km</b>de drenagem executada</li>
+      <li><b>140 mil m²</b>de pavimentação executada</li>
       <li><b>60+ empresas</b>atendidas</li>
       <li><b>PMP e ART</b>gestão certificada e responsabilidade técnica</li>
     </ul>
@@ -566,6 +568,7 @@ footer a:hover{color:#fff}
   </div>
   <div class="creds-band">
     <ul class="wrap creds">
+      <li><b>175 mil m²</b>em projetos e gerenciamento de edificações</li>
       <li><b>Compatibilizados</b>arquitetura, estrutura e instalações juntas</li>
       <li><b>3D realista</b>para aprovar e vender</li>
       <li><b>Interiores</b>com perfeição</li>
