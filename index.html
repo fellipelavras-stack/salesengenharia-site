@@ -359,7 +359,7 @@ footer a:hover{color:#fff}
   <h1 class="sr">Sales Engenharia: infraestrutura e edificações</h1>
   <div class="portal-top"><img src="logo-claro.svg" alt="Sales Engenharia" width="172" height="58"></div>
   <a class="door door-infra" href="#infraestrutura">
-    <video id="portalVideo" muted playsinline autoplay loop preload="auto" poster="portal-infra.jpg" aria-hidden="true"><source src="portal-infra.mp4" type="video/mp4"></video>
+    <video id="portalVideo" muted playsinline autoplay loop preload="auto" poster="portal-infra.jpg" aria-hidden="true"><source src="portal-infra.mp4?v=2" type="video/mp4"></video>
     <span class="door-body">
       <span class="door-title">Infraestrutura</span>
       <span class="door-desc">Terraplenagem, contenções, drenagem, pavimentação e loteamentos.</span>
@@ -406,8 +406,8 @@ footer a:hover{color:#fff}
     <div class="stage" id="stage">
       <img class="poster" src="hero-poster.jpg" alt="" aria-hidden="true">
       <video id="obra" muted playsinline loop preload="metadata" poster="hero-poster.jpg" aria-label="Vídeo da evolução de uma obra de infraestrutura: terreno natural, terraplenagem com contenções, drenagem, construção do galpão e do prédio, pavimentação e obra concluída.">
-        <source src="obra-m.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="obra.mp4" type="video/mp4">
+        <source src="obra-m.mp4?v=2" type="video/mp4" media="(max-width: 700px)">
+        <source src="obra.mp4?v=2" type="video/mp4">
       </video>
     </div>
     <div class="wrap hero-copy">
@@ -839,7 +839,7 @@ function initInfra(){
     ['Pavimentação','Asfalto nas vias com vibroacabadora e rolos.'],
     ['Obra concluída','Vias pavimentadas, taludes gramados e paisagismo.']
   ];
-  const SEG=[0,7.93,15.86,23.79,31.72,39.65,51.5];
+  const SEG=[0,3.965,7.93,15.86,23.79,31.72,43.58];
   const v=document.getElementById('obra'),player=document.getElementById('player');
   const chips=[...document.querySelectorAll('#chips button')],capT=document.getElementById('capT'),capD=document.getElementById('capD');
   const pp=document.getElementById('pp'),ppIcon=document.getElementById('ppIcon');
