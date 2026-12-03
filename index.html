@@ -230,13 +230,15 @@ body[data-view=edif] [data-only=infra]{display:none}
 .obras-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:44px}
 .obras-grid figure{position:relative;margin:0;overflow:hidden;border-radius:12px;aspect-ratio:5/3;background:#d9dce6}
 .obras-grid figure.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.obras-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.obras-grid.g4 figcaption{padding:36px 14px 12px}
 .obras-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .obras-grid figure:hover img{transform:scale(1.04)}
 .obras-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(12,17,40,0),rgba(12,17,40,.82));color:rgba(255,255,255,.8);font-size:14px;line-height:1.35}
 .obras-grid figcaption b{display:block;color:#fff;font-size:16px;font-weight:600}
 .obras-grid .big figcaption{padding:60px 22px 20px}
 .obras-grid .big figcaption b{font-size:clamp(18px,1.8vw,24px);font-variation-settings:var(--wide)}
-@media (max-width:760px){.obras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.obras-grid figure.big{grid-row:auto;aspect-ratio:5/3}.obras-grid figcaption{padding:34px 10px 10px;font-size:13px}.obras-grid figcaption b{font-size:14.5px}}
+@media (max-width:760px){.obras-grid,.obras-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.obras-grid.g4 figure{aspect-ratio:1/1}.obras-grid figure.big{grid-row:auto;aspect-ratio:5/3}.obras-grid figcaption{padding:34px 10px 10px;font-size:13px}.obras-grid figcaption b{font-size:14.5px}}
 
 /* clientes */
 .logos{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--navy)}
@@ -397,7 +399,7 @@ footer a:hover{color:#fff}
     </div>
     <nav class="nav" id="nav" aria-label="Seções">
       <a href="#infra-servicos" id="navServ">Serviços</a>
-      <a href="#obras" data-only="infra">Obras</a>
+      <a href="#obras" id="navObras">Obras</a>
       <a href="#clientes">Clientes</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
@@ -520,14 +522,14 @@ footer a:hover{color:#fff}
       <p>Algumas das obras que executamos em Santa Catarina.</p>
     </div>
     <div class="obras-grid">
-      <figure class="big"><img src="obra-talude.jpg" alt="Vista aérea de encosta estabilizada em meio à mata" loading="lazy" width="678" height="407"><figcaption><b>Talude de 120 m de altura</b>Estabilização e contenção</figcaption></figure>
-      <figure><img src="obra-molhe.jpg" alt="Molhe de pedras avançando sobre o mar" loading="lazy" width="678" height="407"><figcaption><b>Molhe em Navegantes</b>Obra especial</figcaption></figure>
-      <figure><img src="obra-wellmix.jpg" alt="Vista aérea de plataformas de aterro" loading="lazy" width="678" height="407"><figcaption><b>Wellmix</b>Terraplenagem e aterro</figcaption></figure>
-      <figure><img src="obra-msc.jpg" alt="Pátio de contêineres com drenagem e pavimento" loading="lazy" width="678" height="407"><figcaption><b>MSC</b>Drenagem e pavimentação</figcaption></figure>
-      <figure><img src="obra-kingspan.jpg" alt="Escavadeiras trabalhando dentro de um galpão em construção" loading="lazy" width="678" height="407"><figcaption><b>Kingspan Isoeste</b>Terraplenagem e pavimentação</figcaption></figure>
+      <figure class="big"><img src="obra-talude.jpg?v=2" alt="Vista aérea de encosta estabilizada em meio à mata" loading="lazy" width="678" height="407"><figcaption><b>Talude de 120 m de altura</b>Estabilização e contenção</figcaption></figure>
+      <figure><img src="obra-molhe.jpg?v=2" alt="Vista aérea do molhe de pedras avançando sobre o mar" loading="lazy" width="678" height="407"><figcaption><b>Molhe em Navegantes</b>Obra especial</figcaption></figure>
+      <figure><img src="obra-wellmix.jpg?v=2" alt="Vista aérea das plataformas de aterro da Wellmix" loading="lazy" width="678" height="407"><figcaption><b>Wellmix</b>Terraplenagem e aterro</figcaption></figure>
+      <figure><img src="obra-msc.jpg?v=2" alt="Via pavimentada e sinalizada no terminal da MSC" loading="lazy" width="678" height="407"><figcaption><b>MSC</b>Drenagem e pavimentação</figcaption></figure>
+      <figure><img src="obra-kingspan.jpg?v=2" alt="Paver sendo assentado sobre a camada de areia dentro do galpão" loading="lazy" width="678" height="407"><figcaption><b>Kingspan Isoeste</b>Sub-base, base e paver</figcaption></figure>
       <figure><img src="obra-furacao.jpg" alt="Rolo compactador sobre plataforma de aterro" loading="lazy" width="678" height="407"><figcaption><b>Furacão e Schreiber Log</b>Terraplenagem e aterro</figcaption></figure>
-      <figure><img src="obra-multiqualita.jpg" alt="Vista aérea de plataforma de aterro em área rural" loading="lazy" width="678" height="407"><figcaption><b>LPC Multiqualitá</b>Terraplenagem e aterro</figcaption></figure>
-      <figure><img src="obra-embralot.jpg" alt="Escavadeira em obra de drenagem" loading="lazy" width="678" height="407"><figcaption><b>Embralot</b>Drenagem e pavimentação</figcaption></figure>
+      <figure><img src="obra-multiqualita.jpg?v=2" alt="Vista aérea da plataforma de aterro pronta, com a área industrial ao fundo" loading="lazy" width="678" height="407"><figcaption><b>LPC Multiqualitá</b>Terraplenagem e aterro</figcaption></figure>
+      <figure><img src="obra-embralot.jpg?v=2" alt="Escavadeira instalando galeria de drenagem no loteamento" loading="lazy" width="678" height="407"><figcaption><b>Embralot</b>Drenagem e pavimentação</figcaption></figure>
       <figure><img src="obra-br470.jpg" alt="Base de brita sendo compactada" loading="lazy" width="678" height="407"><figcaption><b>Base para a BR-470</b>Obra especial</figcaption></figure>
     </div>
   </div>
@@ -590,8 +592,8 @@ footer a:hover{color:#fff}
       <img class="pic" data-p="ele" src="edif-ele.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="hid" src="edif-hid.jpg" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="inc" src="edif-inc.jpg" alt="" width="900" height="1000" loading="lazy">
-      <img class="pic" data-p="r3d" src="edif-r3d.jpg?v=2" alt="" width="900" height="1000" loading="lazy">
-      <img class="pic" data-p="int" src="edif-int.jpg" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="r3d" src="edif-r3d.jpg?v=3" alt="" width="900" height="1000" loading="lazy">
+      <img class="pic" data-p="int" src="edif-int.jpg?v=2" alt="" width="900" height="1000" loading="lazy">
       <img class="pic" data-p="ger" src="edif-ger.jpg?v=2" alt="" width="900" height="1000" loading="lazy">
       <p class="model-cap" id="modelCap" aria-live="polite"><b>Arquitetônico</b></p>
     </div>
@@ -636,6 +638,32 @@ footer a:hover{color:#fff}
         </div>
       </div>
       <button class="lot-more" type="button" aria-expanded="false" aria-controls="lotEdif">Ver a lista completa (34 projetos)</button>
+    </div>
+  </div>
+</section>
+<section class="band obras" id="edif-obras">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projetos e obras</h2>
+      <p>Alguns projetos que desenvolvemos e obras que acompanhamos.</p>
+    </div>
+    <div class="obras-grid g4">
+      <figure><img src="proj-sala.jpg" alt="Sala de estar com pé-direito duplo, lareira e vista para a cidade" loading="lazy" width="1000" height="600"><figcaption><b>Sala de estar</b>Projeto de interiores</figcaption></figure>
+      <figure><img src="obra-wellmix-galpao.jpg" alt="Vista aérea do galpão da Wellmix concluído sobre o aterro" loading="lazy" width="1000" height="600"><figcaption><b>Galpão Wellmix</b>Acompanhamento de obra</figcaption></figure>
+      <figure><img src="obra-sobrado-madeira.jpg" alt="Sobrado de madeira concluído" loading="lazy" width="1000" height="600"><figcaption><b>Sobrado em madeira</b>Obra entregue</figcaption></figure>
+      <figure><img src="proj-banheiro.jpg" alt="Banheiro com banheira de pedra e jardim interno" loading="lazy" width="1000" height="600"><figcaption><b>Banheiro</b>Projeto de interiores</figcaption></figure>
+      <figure><img src="obra-wellmix-fachada.jpg" alt="Fachada concluída do galpão da Wellmix" loading="lazy" width="1000" height="600"><figcaption><b>Galpão Wellmix</b>Fachada concluída</figcaption></figure>
+      <figure><img src="obra-sobrado.jpg" alt="Sobrado em construção com a placa da Sales" loading="lazy" width="1000" height="600"><figcaption><b>Sobrado residencial</b>Acompanhamento de obra</figcaption></figure>
+      <figure><img src="proj-cozinha.jpg" alt="Cozinha com ilha de mármore e mesa de jantar" loading="lazy" width="1000" height="600"><figcaption><b>Cozinha</b>Projeto de interiores</figcaption></figure>
+      <figure><img src="obra-casa-madeira.jpg" alt="Casa de madeira concluída" loading="lazy" width="1000" height="600"><figcaption><b>Casa em madeira</b>Obra entregue</figcaption></figure>
+      <figure><img src="obra-geminados-reboco.jpg" alt="Sobrados geminados em construção com a placa da Sales" loading="lazy" width="1000" height="600"><figcaption><b>Sobrados geminados</b>Acompanhamento de obra</figcaption></figure>
+      <figure><img src="proj-quarto.jpg" alt="Suíte com cabeceira estofada e painel de madeira" loading="lazy" width="1000" height="600"><figcaption><b>Suíte</b>Projeto de interiores</figcaption></figure>
+      <figure><img src="obra-casa-madeira-2.jpg" alt="Casa de madeira de dois pavimentos concluída" loading="lazy" width="1000" height="600"><figcaption><b>Casa em madeira</b>Obra entregue</figcaption></figure>
+      <figure><img src="obra-geminados.jpg" alt="Residências geminadas com a estrutura concluída" loading="lazy" width="1000" height="600"><figcaption><b>Residências geminadas</b>Estrutura concluída</figcaption></figure>
+      <figure><img src="proj-casa-piscina.jpg" alt="Residência com piscina em imagem 3D" loading="lazy" width="1000" height="600"><figcaption><b>Residência com piscina</b>Projeto 3D</figcaption></figure>
+      <figure><img src="obra-wellmix-interno.jpg" alt="Área de armazenagem do galpão da Wellmix" loading="lazy" width="1000" height="600"><figcaption><b>Galpão Wellmix</b>Área de armazenagem</figcaption></figure>
+      <figure><img src="proj-sobrado-madeira.jpg" alt="Sobrado com fachada em madeira em imagem 3D" loading="lazy" width="1000" height="600"><figcaption><b>Sobrado em madeira</b>Projeto 3D</figcaption></figure>
+      <figure><img src="obra-laje.jpg" alt="Escoramento de laje durante a obra" loading="lazy" width="1000" height="600"><figcaption><b>Laje em execução</b>Acompanhamento da estrutura</figcaption></figure>
     </div>
   </div>
 </section>
@@ -824,12 +852,13 @@ portalVideos.forEach(x=>{
 });
 portalVideos[0].addEventListener('timeupdate',()=>{const [a,b]=portalVideos;if(!a.paused&&!b.paused&&Math.abs(a.currentTime-b.currentTime)>.25)b.currentTime=a.currentTime});
 const sel=document.getElementById('servico');let selTouched=false;sel.addEventListener('change',()=>selTouched=true);
-const navServ=document.getElementById('navServ');
+const navServ=document.getElementById('navServ'),navObras=document.getElementById('navObras');
 function show(v){
   body.dataset.view=v;
   tabs.forEach(t=>{const on=t.dataset.tab===v;t.setAttribute('aria-selected',String(on));t.tabIndex=on||(v==='home'&&t.dataset.tab==='infra')?0:-1});
   for(const [k,p] of Object.entries(panels))p.hidden=k!==v;
   navServ.href=v==='edif'?'#edif-servicos':'#infra-servicos';
+  navObras.href=v==='edif'?'#edif-obras':'#obras';
   setWa(v);
   if(!selTouched)sel.value=v==='edif'?'Projeto arquitetônico':'Projeto de terraplenagem';
   if(v==='home')portalPlay();else portalStop();
