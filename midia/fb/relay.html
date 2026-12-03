@@ -1,5 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>relay</title><meta name="robots" content="noindex"></head><body><p id="s">enviando…</p><script>
-(async()=>{const q=new URLSearchParams(location.search);const files=(q.get('f')||'').split(',').filter(Boolean);const out=[];
-for(const f of files){const r=await fetch('/midia/fb/'+f);out.push({name:f,type:'image/jpeg',buf:await r.arrayBuffer()});}
-const tgt=window.opener||(window.parent!==window?window.parent:null);if(tgt){tgt.postMessage({relay:'sales',files:out},'https://www.facebook.com',out.map(o=>o.buf));document.getElementById('s').textContent='ok '+out.length;}else{document.getElementById('s').textContent='sem opener';}})();
-</script></body></html>
